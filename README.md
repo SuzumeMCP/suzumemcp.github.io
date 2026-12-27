@@ -13,6 +13,9 @@
 | `index.html` | ランディングページ（GitHub Org / Releases / Plugins へのリンク） |
 | `update/stable.json` | 安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
 | `update/prerelease.json` | 準安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
+| `assets/suzume-bg.js` | 共通のゆめかわ雲背景 |
+| `assets/icon.svg` | 共通アイコン（favicon 兼用） |
+| `assets/banner.png` | ヒーロー・OGP 用バナー |
 | `CNAME` | カスタムドメイン `suzumemcp.dttjp.com` |
 | `.nojekyll` | Jekyll の処理を無効化（ファイルをそのまま配信） |
 | `.github/workflows/pages.yml` | `main` への push で GitHub Pages にデプロイするワークフロー |
