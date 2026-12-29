@@ -3,63 +3,81 @@
 </p>
 
 <h1 align="center">SuzumeMCP</h1>
-<p align="center"><b>🌐 suzumemcp.github.io — 公式サイト・ドキュメント・自動更新 JSON エンドポイント</b></p>
+<p align="center"><b>🌐 suzumemcp.github.io — Official site, documentation, and auto-update JSON endpoints</b></p>
 
 <p align="center">
-  <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
 </p>
 
-> 🌐 **SuzumeMCP の LP・ドキュメントサイト・自動更新 JSON エンドポイント** を配信する GitHub Pages リポジトリです。
+<p align="center">
+  <b>English</b> ・ <a href="README.ja.md">日本語</a>
+</p>
+
+> 🌐 This is the GitHub Pages repository that serves **SuzumeMCP's landing page, documentation site, and auto-update JSON endpoints**.
 >
-> ✨ *MCP を、どの端末からでも。* — ただいま初回リリースの準備中だよ ♪
+> ✨ *MCP, from any device.* — First release coming soon ♪
 
-- 🏠 公開 URL（予定）: <https://suzumemcp.dttjp.com>
-- 🚀 デプロイ: GitHub Actions（`actions/deploy-pages`）で **リポジトリ直下（`/`）** をそのまま配信
-- 🌸 カスタムドメイン: `suzumemcp.dttjp.com`（`CNAME` ファイルに記載）
+> 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-## 🗂️ 構成
+- 🏠 Public URL (planned): <https://suzumemcp.dttjp.com>
+- 🚀 Deploy: GitHub Actions (`actions/deploy-pages`) serves the **repository root (`/`)** as-is
+- 🌸 Custom domain: `suzumemcp.dttjp.com` (written in the `CNAME` file)
 
-| パス | 内容 |
+## 🗂️ Structure
+
+| Path | Contents |
 | :--- | :--- |
-| `index.html` | ランディングページ（GitHub Org / Releases / Plugins へのリンク） |
-| `update/stable.json` | 安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
-| `update/prerelease.json` | 準安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
-| `assets/suzume-bg.js` | 共通のゆめかわ雲背景 |
-| `assets/icon.svg` | 共通アイコン（favicon 兼用） |
-| `assets/banner.png` | ヒーロー・OGP 用バナー |
-| `CNAME` | カスタムドメイン `suzumemcp.dttjp.com` |
-| `.nojekyll` | Jekyll の処理を無効化（ファイルをそのまま配信） |
-| `.github/workflows/pages.yml` | `main` への push で GitHub Pages にデプロイするワークフロー |
+| `index.html` | Landing page (links to the GitHub Org / Releases / Plugins) |
+| `update/stable.json` | Auto-update JSON for the stable channel (currently a placeholder; no release yet) |
+| `update/prerelease.json` | Auto-update JSON for the pre-release channel (currently a placeholder; no release yet) |
+| `assets/suzume-bg.js` | Shared dreamy cloud background |
+| `assets/icon.svg` | Shared icon (also used as the favicon) |
+| `assets/banner.png` | Banner for the hero and OGP |
+| `CNAME` | Custom domain `suzumemcp.dttjp.com` |
+| `.nojekyll` | Disables Jekyll processing (files are served as-is) |
+| `.github/workflows/pages.yml` | Workflow that deploys to GitHub Pages on push to `main` |
+| `LICENSE` | Apache License 2.0 (verbatim official English text) |
+| `NOTICE` | Copyright notice and the Apache 2.0 §6 trademark / no-official-hosted-service notice |
+| `README.md` | This file (English) |
+| `README.ja.md` | Japanese README (日本語) |
 
-## 📦 自動更新 JSON
+## 📦 Auto-update JSON
 
-- `https://suzumemcp.dttjp.com/update/stable.json` — 安定版チャンネル
-- `https://suzumemcp.dttjp.com/update/prerelease.json` — 準安定版チャンネル
+- `https://suzumemcp.dttjp.com/update/stable.json` — stable channel
+- `https://suzumemcp.dttjp.com/update/prerelease.json` — pre-release channel
 
-スキーマは [`SuzumeMCP/suzumemcp` のアーキテクチャ仕様 §6](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md) に準拠します。`assets.*.url` はすべて GitHub Releases のアセット直リンク（`releases/download/<tag>/...`）とし、`releases/latest/` は使いません。
+The schema follows [§6 of the architecture spec in `SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md). Every `assets.*.url` is a direct GitHub Releases asset link (`releases/download/<tag>/...`); `releases/latest/` is never used.
 
-**現在はまだリリースが公開されていないため、`update/*.json` は `status: "no_release_yet"` のプレースホルダーです。** Stable / PreRelease の公開時にリリースワークフローが実データで上書きします。
+**No release has been published yet, so `update/*.json` are placeholders with `status: "no_release_yet"`.** The release workflow overwrites them with real data when a Stable / PreRelease is published.
 
-## 🌍 カスタムドメインの DNS 設定（Cloudflare）
+## 🌍 Custom domain DNS setup (Cloudflare)
 
-1. `suzumemcp.dttjp.com` の CNAME レコードを `suzumemcp.github.io` に向ける
-2. Cloudflare プロキシ（オレンジ雲）を有効化
-3. SSL/TLS モードを **Full (strict)** に設定
-4. GitHub リポジトリの Settings → Pages で Custom domain が Verified になることを確認
+1. Point the CNAME record for `suzumemcp.dttjp.com` to `suzumemcp.github.io`
+2. Enable the Cloudflare proxy (orange cloud)
+3. Set SSL/TLS mode to **Full (strict)**
+4. In the GitHub repository's Settings → Pages, confirm that the custom domain is Verified
 
-> 📝 `suzumemcp.dttjp.com` 以外の配信ルール（`/apt/` は `SuzumeMCP/apt`、`/rpm/` は `SuzumeMCP/rpm` を Project Pages としてマウント、`/apt/pool/*` は Cloudflare 302 リダイレクト）は `SuzumeMCP/suzumemcp/docs/architecture.md` の §5 を参照してください。
+> 📝 For distribution rules other than `suzumemcp.dttjp.com` (`/apt/` is mounted as a Project Page from `SuzumeMCP/apt`, `/rpm/` from `SuzumeMCP/rpm`, and `/apt/pool/*` is a Cloudflare 302 redirect), see §5 of `SuzumeMCP/suzumemcp/docs/architecture.md`.
 
-## 🔗 関連リンク
+## 🔗 Related links
 
-- 🏠 総括・仕様: <https://github.com/SuzumeMCP/suzumemcp>
-- 📚 アーキテクチャ確定仕様: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
-- 🧸 プラグイン: <https://github.com/SuzumeMCP/plugins>
-- 🎁 リリース: <https://github.com/SuzumeMCP/suzumemcp/releases>
-- [コントリビューションガイド](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [サポート](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md) · [セキュリティ](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+- 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
+- 📚 Confirmed architecture spec: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
+- 🧸 Plugins: <https://github.com/SuzumeMCP/plugins>
+- 🎁 Releases: <https://github.com/SuzumeMCP/suzumemcp/releases>
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [Support](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md) · [Security](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
 
-## 📜 ライセンス
+## 🐤 Self-hosted only
 
-MIT — Copyright (c) 2026 SuzumeMCP Contributors
+SuzumeMCP is **self-hosted software**. There is **no official cloud, hosted, or managed SaaS edition** of SuzumeMCP, and the SuzumeMCP Organization does not operate or endorse any third-party hosted service that uses the SuzumeMCP name.
+
+- ✅ Running SuzumeMCP on your own servers, modifying it, embedding it in your own products, or offering it to your own customers or employees is welcome under the Apache License 2.0 — including use by reputable companies.
+- ⚠️ If you run a service based on SuzumeMCP, do not present it as an official SuzumeMCP service or imply endorsement, partnership, or affiliation.
+- 🚫 Under **Apache License 2.0 Section 6**, the "SuzumeMCP" name, wordmark, and logos may not be used in the name, domain, or branding of a hosted service, or in claims of official endorsement / affiliation, without prior written permission. See [NOTICE](NOTICE).
+
+## 📜 License
+
+**Apache License 2.0** — Copyright 2026 SuzumeMCP Contributors. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
