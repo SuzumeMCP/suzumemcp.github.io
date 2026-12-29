@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://suzumemcp.dttjp.com">🌐 公式サイト</a> ・
+  <a href="https://suzumemcp.dttjp.com/en/">🇺🇸 English</a> ・
+  <a href="https://suzumemcp.dttjp.com/protocol/">📡 Protocol</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
@@ -30,9 +32,13 @@
 
 | パス | 内容 |
 | :--- | :--- |
-| `index.html` | ランディングページ（GitHub Org / Releases / Plugins へのリンク） |
+| `index.html` | 日本語ランディングページ（Protocol / GitHub Org / Releases / Plugins へのリンク） |
+| `en/index.html` | 英語ランディングページ |
+| `protocol/index.html` | 日本語 Suzume Node Protocol 概要ページ（`/protocol/`） |
+| `en/protocol/index.html` | 英語 Suzume Node Protocol 概要ページ（`/en/protocol/`） |
 | `update/stable.json` | 安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
 | `update/prerelease.json` | 準安定版チャンネルの自動更新 JSON（現在は未リリースのプレースホルダー） |
+| `assets/style.css` | 全ページ共通スタイルシート |
 | `assets/suzume-bg.js` | 共通のゆめかわ雲背景 |
 | `assets/icon.svg` | 共通アイコン（favicon 兼用） |
 | `assets/banner.png` | ヒーロー・OGP 用バナー |
@@ -65,6 +71,7 @@
 ## 🔗 関連リンク
 
 - 🏠 総括・仕様: <https://github.com/SuzumeMCP/suzumemcp>
+- 📡 Suzume Node Protocol: <https://github.com/SuzumeMCP/suzume-node-protocol>
 - 📚 アーキテクチャ確定仕様: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
 - 🧸 プラグイン: <https://github.com/SuzumeMCP/plugins>
 - 🎁 リリース: <https://github.com/SuzumeMCP/suzumemcp/releases>

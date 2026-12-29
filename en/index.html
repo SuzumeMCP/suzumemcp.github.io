@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuzumeMCP — MCP, from any device.</title>
+<meta name="description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the core engine, node protocol specification, clients, and plugins.">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/en/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="SuzumeMCP — MCP, from any device.">
+<meta property="og:description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the core engine, node protocol specification, clients, and plugins.">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="Global">
+<a href="protocol/">Protocol</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<a href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
+<a href="https://github.com/SuzumeMCP/plugins">Plugins</a>
+<span class="lang-switch" aria-label="Language switcher"><a href="../" lang="ja" hreflang="ja">JA</a><span lang="en" aria-current="true">EN</span></span>
+</nav>
+</header>
+<main>
+<section class="hero">
+<img class="banner" src="../assets/banner.png" alt="SuzumeMCP" width="1728" height="576">
+<h1><span>MCP,</span> <span>from any device.</span></h1>
+<p class="lead">SuzumeMCP is an open-source project that unifies the core engine, node protocol specification, cross-platform clients, and plugins into a single ecosystem.</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP">♡ GitHub Organization</a>
+<a class="btn" href="protocol/">📡 Protocol</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a>
+<a class="btn" href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+</div>
+</section>
+<div class="note"><img src="../assets/icon.svg" alt="" width="96" height="82"><div><strong>Preparing our first release ♪</strong><br>Stable and PreRelease builds will be published on <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp Releases</a>. The auto-update JSON endpoints (<code>/update/stable.json</code>, <code>/update/prerelease.json</code>) are currently unreleased placeholders.</div></div>
+<section><h2>Repositories</h2><div class="grid">
+<a class="card p" href="https://github.com/SuzumeMCP/suzumemcp"><i aria-hidden="true">🏠</i><h3>suzumemcp</h3><p>Overview, architecture spec, API definitions, and unified releases (Stable / PreRelease)</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/suzume-node-protocol"><i aria-hidden="true">📡</i><h3>suzume-node-protocol</h3><p>Official Suzume Node Protocol specification and machine-readable schemas (<code>v0.1.0</code>)</p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/core"><i aria-hidden="true">💎</i><h3>core</h3><p>Core engine and shared protocol implementation (planned: Go)</p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/web"><i aria-hidden="true">🫧</i><h3>web</h3><p>WebUI client</p></a>
+<a class="card p" href="https://github.com/SuzumeMCP/plugins"><i aria-hidden="true">🧸</i><h3>plugins</h3><p>Registry of official and community plugins</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/apt"><i aria-hidden="true">🎀</i><h3>apt</h3><p>APT metadata and public key (<code>/apt/</code>)</p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/rpm"><i aria-hidden="true">🍬</i><h3>rpm</h3><p>DNF/RPM metadata and public key (<code>/rpm/</code>)</p></a>
+</div></section>
+</main>
+<footer class="pill">
+<a href="protocol/">Protocol</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md">Contributing</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div>© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../assets/suzume-bg.js"></script>
+<script>
+for(let i=0;i<18;i++){const s=document.createElement('span');s.className='fx';s.setAttribute('aria-hidden','true');s.textContent=['✦','♡','✿','★'][i%4];
+s.style.cssText=`left:${Math.random()*96}vw;font-size:${14+Math.random()*18}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(s)}
+</script>
+</body>
+</html>

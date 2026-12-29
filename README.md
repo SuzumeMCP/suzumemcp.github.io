@@ -7,6 +7,8 @@
 
 <p align="center">
   <a href="https://suzumemcp.dttjp.com">🌐 Official site</a> ・
+  <a href="https://suzumemcp.dttjp.com/en/">🇺🇸 English</a> ・
+  <a href="https://suzumemcp.dttjp.com/protocol/">📡 Protocol</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
   <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
@@ -30,9 +32,13 @@
 
 | Path | Contents |
 | :--- | :--- |
-| `index.html` | Landing page (links to the GitHub Org / Releases / Plugins) |
+| `index.html` | Japanese landing page (links to Protocol / GitHub Org / Releases / Plugins) |
+| `en/index.html` | English landing page |
+| `protocol/index.html` | Japanese Suzume Node Protocol overview page (`/protocol/`) |
+| `en/protocol/index.html` | English Suzume Node Protocol overview page (`/en/protocol/`) |
 | `update/stable.json` | Auto-update JSON for the stable channel (currently a placeholder; no release yet) |
 | `update/prerelease.json` | Auto-update JSON for the pre-release channel (currently a placeholder; no release yet) |
+| `assets/style.css` | Shared stylesheet for all JA/EN pages |
 | `assets/suzume-bg.js` | Shared dreamy cloud background |
 | `assets/icon.svg` | Shared icon (also used as the favicon) |
 | `assets/banner.png` | Banner for the hero and OGP |
@@ -65,6 +71,7 @@ The schema follows [§6 of the architecture spec in `SuzumeMCP/suzumemcp`](https
 ## 🔗 Related links
 
 - 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
+- 📡 Suzume Node Protocol: <https://github.com/SuzumeMCP/suzume-node-protocol>
 - 📚 Confirmed architecture spec: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
 - 🧸 Plugins: <https://github.com/SuzumeMCP/plugins>
 - 🎁 Releases: <https://github.com/SuzumeMCP/suzumemcp/releases>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suzume Node Protocol — SuzumeMCP</title>
+<meta name="description" content="SuzumeMCP における Node ⇔ Server 間の公式プロトコル仕様「Suzume Node Protocol (v0.1.0)」の概要とリポジトリへの案内。">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/protocol/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/protocol/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/protocol/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/protocol/">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Suzume Node Protocol — SuzumeMCP">
+<meta property="og:description" content="SuzumeMCP における Node ⇔ Server 間の公式プロトコル仕様「Suzume Node Protocol (v0.1.0)」の概要とリポジトリへの案内。">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="グローバル">
+<a href="./" aria-current="page">Protocol</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<a href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
+<a href="https://github.com/SuzumeMCP/plugins">Plugins</a>
+<span class="lang-switch" aria-label="言語切り替え"><span lang="ja" aria-current="true">JA</span><a href="../en/protocol/" lang="en" hreflang="en">EN</a></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">v0.1.0 · official · 2026-12-29</span>
+<h1><span>Suzume Node</span> <span>Protocol</span></h1>
+<p class="lead">デスクトップ、スマートフォン、KVM アプライアンス、ローカル LLM、マイコンブリッジなどの端末／サービスが、安全に SuzumeMCP Server へ接続して機能を広告できるアウトバウンド専用プロトコルです。</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/suzume-node-protocol">📡 GitHub Repository</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.ja.md">📖 仕様書 (日本語)</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.md">📘 SPEC.md (EN)</a>
+</div>
+</section>
+
+<section>
+<h2>基本仕様・バージョニング</h2>
+<div class="panel">
+<div class="spec-grid">
+<div class="kv"><div class="k">URL ベースパス</div><div class="v"><code>/node/v0</code></div></div>
+<div class="kv"><div class="k">ワイヤーヘッダー</div><div class="v"><code>Node-Protocol: 0.1</code></div></div>
+<div class="kv"><div class="k">仕様タグ / schema_version</div><div class="v"><code>v0.1.0</code> / <code>0.1</code></div></div>
+<div class="kv"><div class="k">トランスポート</div><div class="v"><code>http/1.1</code>, <code>h2</code>, <code>h3</code></div></div>
+<div class="kv"><div class="k">署名アルゴリズム</div><div class="v"><code>ecdsa-p256-sha256</code><br><small>RFC 9421 + RFC 9530</small></div></div>
+<div class="kv"><div class="k">E2EE スイート（任意）</div><div class="v"><code>hpke-base-p256-hkdf-sha256-aes-256-gcm</code><br><small>HPKE / RFC 9180</small></div></div>
+</div>
+<p class="muted">同一メジャーバージョン内の minor 更新は後方互換を維持し、破壊的変更は新メジャー（例: <code>/node/v1</code>）を必要とします。patch リリースは誤字修正・明確化・翻訳・ワイヤー互換性を変えない緊急セキュリティ無効化に使われます。<code>suzume-node</code> / <code>suzume-server</code> のソフトバージョンはプロトコルバージョンから独立しています。</p>
+</div>
+</section>
+
+<section>
+<h2>主な特徴</h2>
+<div class="feature-grid">
+<div class="feature"><h3>アウトバウンド専用</h3><p>接続はすべて Node → Server の向きで行われ、Node 側で待ち受けポートを開く必要がありません。</p></div>
+<div class="feature l"><h3>合成可能（ノード種別なし）</h3><p><code>node_type</code> のような固定分類は持たず、すべての Node が同じトランスポートで実行可能な <code>operations[]</code> を宣言します。</p></div>
+<div class="feature s"><h3>すべて署名</h3><p>RFC 9421 HTTP Message Signatures と RFC 9530 Content-Digest を標準とし、任意の HPKE（RFC 9180）E2EE に対応します。</p></div>
+<div class="feature l"><h3>3種類のプレフィックス</h3><p><code>std.*</code>（公式・安定）、<code>dev.*</code>（実験・既定 OFF）、<code>x.&lt;reverse-domain&gt;.*</code>（サードパーティ、<code>x.local.*</code> はローカル専用）のみを定義します。</p></div>
+<div class="feature s"><h3>Security &gt; Compatibility</h3><p>緊急脆弱性は patch リリースの <code>disabled[]</code> キルスイッチ（<code>AUT205</code> default-deny）と公開アドバイザリ <code>SNP-SA-...</code> でピンポイントに即時無効化できます。</p></div>
+<div class="feature"><h3>ロスレスなテキスト処理</h3><p>2層の文字エンコーディング設計により、Shift-JIS / CP932（<code>windows-31j</code>）/ EUC-JP / ISO-2022-JP および任意バイト列を欠損なく保持します。</p></div>
+</div>
+</section>
+
+<section>
+<h2>デフォルト制限値</h2>
+<div class="panel sky">
+<div class="table-wrap">
+<table>
+<thead><tr><th>パラメータ</th><th>値</th><th>目安</th></tr></thead>
+<tbody>
+<tr><td><code>json_max_bytes</code></td><td><code>1048576</code></td><td>1 MiB</td></tr>
+<tr><td><code>content_max_bytes</code></td><td><code>1073741824</code></td><td>1 GiB</td></tr>
+<tr><td><code>chunk_max_bytes</code></td><td><code>8388608</code></td><td>8 MiB</td></tr>
+<tr><td><code>frame_max_bytes</code></td><td><code>8388608</code></td><td>8 MiB</td></tr>
+<tr><td><code>pre_signature_body_max_bytes</code></td><td><code>4096</code></td><td>4 KiB</td></tr>
+<tr><td><code>pending_pairing_max</code></td><td><code>128</code></td><td>128 件</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section>
+<h2>安全な自動同期と変更通知</h2>
+<div class="panel pink">
+<ul class="list">
+<li>リリース資産は <strong>Ed25519</strong> で署名され、<code>SHA256SUMS.txt</code> とともに公開されます。</li>
+<li>自動同期の対象は「同一メジャーバージョン内の非破壊的な minor / patch リリース」と <code>disabled[]</code> キルスイッチの更新のみです（メジャー移行やプレリリース・ドラフトの自動同期は禁止）。</li>
+<li>接続前の変更通知は <code>GET /.well-known/suzume-node</code>（<code>protocol_versions[]</code>, <code>transports[]</code>, <code>sig_algs[]</code>, <code>e2ee_suites[]</code>, <code>experimental_features{}</code>, <code>disabled[]</code>）。</li>
+<li>接続後の変更通知は heartbeat フラグ（<code>security_reload: true</code>, <code>protocol_reload: true</code>）に限定されます。</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>公式仕様・スキーマ（正本リポジトリ）</h2>
+<div class="panel">
+<p style="margin-top:0">このページは概要ガイドです。正式な仕様書および機械可読スキーマは <a href="https://github.com/SuzumeMCP/suzume-node-protocol">SuzumeMCP/suzume-node-protocol</a> を正本として管理しています。</p>
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.md">SPEC.md（英語・正式版）</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.ja.md">SPEC.ja.md（日本語・参考訳）</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/protocol.json">protocol.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/operations.json">operations.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/errors.json">errors.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/README.ja.md">README.ja.md</a>
+</div>
+<p class="muted">SuzumeMCP はセルフホスト専用ソフトウェアです。公式のクラウド版・ホステッド版・マネージド SaaS 版は存在しません。</p>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="https://github.com/SuzumeMCP/suzume-node-protocol">Protocol Repo</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div>© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../assets/suzume-bg.js"></script>
+</body>
+</html>

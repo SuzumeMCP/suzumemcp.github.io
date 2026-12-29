@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suzume Node Protocol — SuzumeMCP</title>
+<meta name="description" content="Overview of Suzume Node Protocol (v0.1.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/en/protocol/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/protocol/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/protocol/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/protocol/">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Suzume Node Protocol — SuzumeMCP">
+<meta property="og:description" content="Overview of Suzume Node Protocol (v0.1.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="Global">
+<a href="./" aria-current="page">Protocol</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<a href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
+<a href="https://github.com/SuzumeMCP/plugins">Plugins</a>
+<span class="lang-switch" aria-label="Language switcher"><a href="../../protocol/" lang="ja" hreflang="ja">JA</a><span lang="en" aria-current="true">EN</span></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">v0.1.0 · official · 2026-12-29</span>
+<h1><span>Suzume Node</span> <span>Protocol</span></h1>
+<p class="lead">An open, outbound-only protocol that lets any device or service—desktops, smartphones, KVM appliances, local LLMs, and microcontroller bridges—connect securely to a SuzumeMCP Server and advertise composable capabilities.</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/suzume-node-protocol">📡 GitHub Repository</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.md">📘 SPEC.md (EN)</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.ja.md">📖 SPEC.ja.md (JA)</a>
+</div>
+</section>
+
+<section>
+<h2>Specification &amp; Versioning</h2>
+<div class="panel">
+<div class="spec-grid">
+<div class="kv"><div class="k">URL Base Path</div><div class="v"><code>/node/v0</code></div></div>
+<div class="kv"><div class="k">Wire Header</div><div class="v"><code>Node-Protocol: 0.1</code></div></div>
+<div class="kv"><div class="k">Spec Tag / schema_version</div><div class="v"><code>v0.1.0</code> / <code>0.1</code></div></div>
+<div class="kv"><div class="k">Transports</div><div class="v"><code>http/1.1</code>, <code>h2</code>, <code>h3</code></div></div>
+<div class="kv"><div class="k">Signature Algorithm</div><div class="v"><code>ecdsa-p256-sha256</code><br><small>RFC 9421 + RFC 9530</small></div></div>
+<div class="kv"><div class="k">E2EE Suite (Optional)</div><div class="v"><code>hpke-base-p256-hkdf-sha256-aes-256-gcm</code><br><small>HPKE / RFC 9180</small></div></div>
+</div>
+<p class="muted">Minor updates within the same major version stay backward-compatible; breaking changes require a new major version (e.g., <code>/node/v1</code>). Patch releases cover typos, clarifications, translations, and urgent wire-compatible security disables. Software versions of <code>suzume-node</code> and <code>suzume-server</code> are independent of the protocol version.</p>
+</div>
+</section>
+
+<section>
+<h2>Key Features</h2>
+<div class="feature-grid">
+<div class="feature"><h3>Outbound Only</h3><p>All connections go from Node to Server, so nodes never need to open inbound listening ports.</p></div>
+<div class="feature l"><h3>Composable, No Node Types</h3><p>There is no <code>node_type</code> enum—every node uses the same transport and simply declares the <code>operations[]</code> it supports.</p></div>
+<div class="feature s"><h3>Signed Everything</h3><p>Uses RFC 9421 HTTP Message Signatures and RFC 9530 Content-Digest by default, with optional HPKE (RFC 9180) end-to-end encryption.</p></div>
+<div class="feature l"><h3>Three Prefixes Only</h3><p><code>std.*</code> (official stable), <code>dev.*</code> (experimental, default off), and <code>x.&lt;reverse-domain&gt;.*</code> (third-party; <code>x.local.*</code> is local-only).</p></div>
+<div class="feature s"><h3>Security &gt; Compatibility</h3><p>Urgent vulnerabilities can be disabled immediately via <code>disabled[]</code> kill switches (<code>AUT205</code> default-deny) and public <code>SNP-SA-...</code> advisories in patch releases.</p></div>
+<div class="feature"><h3>Lossless Text Handling</h3><p>A two-layer character encoding design preserves Shift-JIS / CP932 (<code>windows-31j</code>), EUC-JP, ISO-2022-JP, and arbitrary byte sequences end-to-end.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Default Limits</h2>
+<div class="panel sky">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Parameter</th><th>Value</th><th>Equivalent</th></tr></thead>
+<tbody>
+<tr><td><code>json_max_bytes</code></td><td><code>1048576</code></td><td>1 MiB</td></tr>
+<tr><td><code>content_max_bytes</code></td><td><code>1073741824</code></td><td>1 GiB</td></tr>
+<tr><td><code>chunk_max_bytes</code></td><td><code>8388608</code></td><td>8 MiB</td></tr>
+<tr><td><code>frame_max_bytes</code></td><td><code>8388608</code></td><td>8 MiB</td></tr>
+<tr><td><code>pre_signature_body_max_bytes</code></td><td><code>4096</code></td><td>4 KiB</td></tr>
+<tr><td><code>pending_pairing_max</code></td><td><code>128</code></td><td>128 pending</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Signed Releases &amp; Safe Auto-Sync</h2>
+<div class="panel pink">
+<ul class="list">
+<li>Release assets are signed with <strong>Ed25519</strong> and published alongside <code>SHA256SUMS.txt</code>.</li>
+<li>Auto-sync is restricted to non-breaking minor/patch releases within the same major version and <code>disabled[]</code> kill-switch updates (major bumps and prereleases/drafts are never auto-synced).</li>
+<li>Pre-connect change notices are exposed at <code>GET /.well-known/suzume-node</code> (<code>protocol_versions[]</code>, <code>transports[]</code>, <code>sig_algs[]</code>, <code>e2ee_suites[]</code>, <code>experimental_features{}</code>, <code>disabled[]</code>).</li>
+<li>Post-connect change notices are limited to heartbeat flags (<code>security_reload: true</code>, <code>protocol_reload: true</code>).</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Canonical Spec &amp; Schemas</h2>
+<div class="panel">
+<p style="margin-top:0">This page is an overview guide. The normative specification and machine-readable schema bundle are maintained in <a href="https://github.com/SuzumeMCP/suzume-node-protocol">SuzumeMCP/suzume-node-protocol</a> as the single source of truth.</p>
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.md">SPEC.md (Normative EN)</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.ja.md">SPEC.ja.md (Reference JA)</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/protocol.json">protocol.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/operations.json">operations.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/errors.json">errors.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/README.md">README.md</a>
+</div>
+<p class="muted">SuzumeMCP is self-hosted only. There is no official cloud, hosted, or managed SaaS edition.</p>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="https://github.com/SuzumeMCP/suzume-node-protocol">Protocol Repo</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div>© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../../assets/suzume-bg.js"></script>
+</body>
+</html>
