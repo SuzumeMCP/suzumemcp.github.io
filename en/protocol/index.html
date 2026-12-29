@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suzume Node Protocol — SuzumeMCP</title>
-<meta name="description" content="Overview of Suzume Node Protocol (v0.1.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
+<meta name="description" content="Overview of Suzume Node Protocol (v0.2.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
 <link rel="canonical" href="https://suzumemcp.dttjp.com/en/protocol/">
 <link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/protocol/">
 <link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/protocol/">
 <link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/protocol/">
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="Suzume Node Protocol — SuzumeMCP">
-<meta property="og:description" content="Overview of Suzume Node Protocol (v0.1.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
+<meta property="og:description" content="Overview of Suzume Node Protocol (v0.2.0), the official outbound-only protocol between Nodes and SuzumeMCP Server.">
 <meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 </header>
 <main>
 <section class="hero compact">
-<span class="badge">v0.1.0 · official · 2026-12-29</span>
+<span class="badge">v0.2.0 · official · 2026-12-29</span>
 <h1><span>Suzume Node</span> <span>Protocol</span></h1>
 <p class="lead">An open, outbound-only protocol that lets any device or service—desktops, smartphones, KVM appliances, local LLMs, and microcontroller bridges—connect securely to a SuzumeMCP Server and advertise composable capabilities.</p>
 <div class="cta">
@@ -46,8 +46,8 @@
 <div class="panel">
 <div class="spec-grid">
 <div class="kv"><div class="k">URL Base Path</div><div class="v"><code>/node/v0</code></div></div>
-<div class="kv"><div class="k">Wire Header</div><div class="v"><code>Node-Protocol: 0.1</code></div></div>
-<div class="kv"><div class="k">Spec Tag / schema_version</div><div class="v"><code>v0.1.0</code> / <code>0.1</code></div></div>
+<div class="kv"><div class="k">Wire Header</div><div class="v"><code>Node-Protocol: 0.2</code></div></div>
+<div class="kv"><div class="k">Spec Tag / schema_version</div><div class="v"><code>v0.2.0</code> / <code>0.1</code></div></div>
 <div class="kv"><div class="k">Transports</div><div class="v"><code>http/1.1</code>, <code>h2</code>, <code>h3</code></div></div>
 <div class="kv"><div class="k">Signature Algorithm</div><div class="v"><code>ecdsa-p256-sha256</code><br><small>RFC 9421 + RFC 9530</small></div></div>
 <div class="kv"><div class="k">E2EE Suite (Optional)</div><div class="v"><code>hpke-base-p256-hkdf-sha256-aes-256-gcm</code><br><small>HPKE / RFC 9180</small></div></div>
@@ -81,6 +81,10 @@
 <tr><td><code>frame_max_bytes</code></td><td><code>8388608</code></td><td>8 MiB</td></tr>
 <tr><td><code>pre_signature_body_max_bytes</code></td><td><code>4096</code></td><td>4 KiB</td></tr>
 <tr><td><code>pending_pairing_max</code></td><td><code>128</code></td><td>128 pending</td></tr>
+<tr><td><code>heartbeat_sec</code></td><td><code>15</code></td><td>15 s</td></tr>
+<tr><td><code>poll_wait_sec</code></td><td><code>30</code></td><td>30 s</td></tr>
+<tr><td><code>offline_stop_sec</code></td><td><code>45</code></td><td>45 s</td></tr>
+<tr><td><code>live_rate_limit_per_sec</code></td><td><code>10</code></td><td>10 / s</td></tr>
 </tbody>
 </table>
 </div>
