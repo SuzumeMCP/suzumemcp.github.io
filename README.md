@@ -2,7 +2,8 @@
   <img src="https://raw.githubusercontent.com/SuzumeMCP/.github/main/assets/suzumemcp-banner.png" width="100%" alt="SuzumeMCP" />
 </p>
 
-<h1 align="center">SuzumeMCP</h1>
+# suzumemcp.github.io
+
 <p align="center"><b>🌐 suzumemcp.github.io — Official site, documentation, and auto-update JSON endpoints</b></p>
 
 <p align="center">
@@ -11,7 +12,8 @@
   <a href="https://suzumemcp.dttjp.com/protocol/">📡 Protocol</a> ・
   <a href="https://github.com/SuzumeMCP">♡ GitHub Organization</a> ・
   <a href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a> ・
-  <a href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+  <a href="https://github.com/SuzumeMCP/nodes">🧩 Nodes</a> ・
+  <a href="https://github.com/SuzumeMCP/consoles">🖥️ Consoles</a>
 </p>
 
 <p align="center">
@@ -20,11 +22,11 @@
 
 > 🌐 This is the GitHub Pages repository that serves **SuzumeMCP's landing page, documentation site, and auto-update JSON endpoints**.
 >
-> ✨ *MCP, from any device.* — First release coming soon ♪
+> ✨ *MCP, from any device.*
 
 > 🚧 **SuzumeMCP is self-hosted only.** There is NO official cloud, hosted, or SaaS edition. See the "Self-hosted only" section below and [NOTICE](NOTICE) for the trademark terms.
 
-- 🏠 Public URL (planned): <https://suzumemcp.dttjp.com>
+- 🏠 Public URL: <https://suzumemcp.dttjp.com>
 - 🚀 Deploy: GitHub Actions (`actions/deploy-pages`) serves the **repository root (`/`)** as-is
 - 🌸 Custom domain: `suzumemcp.dttjp.com` (written in the `CNAME` file)
 
@@ -32,12 +34,12 @@
 
 | Path | Contents |
 | :--- | :--- |
-| `index.html` | Japanese landing page (links to Protocol / GitHub Org / Releases / Plugins) |
+| `index.html` | Japanese landing page (links to Protocol / Nodes / Consoles / GitHub Org / Releases) |
 | `en/index.html` | English landing page |
 | `protocol/index.html` | Japanese Suzume Node Protocol overview page (`/protocol/`) |
 | `en/protocol/index.html` | English Suzume Node Protocol overview page (`/en/protocol/`) |
-| `update/stable.json` | Auto-update JSON for the stable channel (currently a placeholder; no release yet) |
-| `update/prerelease.json` | Auto-update JSON for the pre-release channel (currently a placeholder; no release yet) |
+| `update/stable.json` | Auto-update JSON for the stable channel |
+| `update/prerelease.json` | Auto-update JSON for the pre-release channel |
 | `assets/style.css` | Shared stylesheet for all JA/EN pages |
 | `assets/suzume-bg.js` | Shared dreamy cloud background |
 | `assets/icon.svg` | Shared icon (also used as the favicon) |
@@ -55,9 +57,7 @@
 - `https://suzumemcp.dttjp.com/update/stable.json` — stable channel
 - `https://suzumemcp.dttjp.com/update/prerelease.json` — pre-release channel
 
-The schema follows [§6 of the architecture spec in `SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md). Every `assets.*.url` is a direct GitHub Releases asset link (`releases/download/<tag>/...`); `releases/latest/` is never used.
-
-**No release has been published yet, so `update/*.json` are placeholders with `status: "no_release_yet"`.** The release workflow overwrites them with real data when a Stable / PreRelease is published.
+The schema follows the release and distribution specification ([`docs/architecture.md`](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md) §6 and [`CONVENTIONS.md`](https://github.com/SuzumeMCP/.github/blob/main/docs/CONVENTIONS.md) §4). Every `assets.*.url` is a direct GitHub Releases asset link (`releases/download/<tag>/...`); `releases/latest/` is never used. The release workflow writes the files as soon as a Stable or PreRelease is published on `SuzumeMCP/suzumemcp`.
 
 ## 🌍 Custom domain DNS setup (Cloudflare)
 
@@ -66,16 +66,50 @@ The schema follows [§6 of the architecture spec in `SuzumeMCP/suzumemcp`](https
 3. Set SSL/TLS mode to **Full (strict)**
 4. In the GitHub repository's Settings → Pages, confirm that the custom domain is Verified
 
-> 📝 For distribution rules other than `suzumemcp.dttjp.com` (`/apt/` is mounted as a Project Page from `SuzumeMCP/apt`, `/rpm/` from `SuzumeMCP/rpm`, and `/apt/pool/*` is a Cloudflare 302 redirect), see §5 of `SuzumeMCP/suzumemcp/docs/architecture.md`.
+> 📝 For distribution rules other than `suzumemcp.dttjp.com` (`/apt/` is mounted as a Project Page from `SuzumeMCP/apt`, `/rpm/` from `SuzumeMCP/rpm`, and `/apt/pool/*` is a Cloudflare 302 redirect), see §5 of [`SuzumeMCP/suzumemcp/docs/architecture.md`](https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md).
 
-## 🔗 Related links
+## 🔗 Related repositories
 
-- 🏠 Overview & specs: <https://github.com/SuzumeMCP/suzumemcp>
-- 📡 Suzume Node Protocol: <https://github.com/SuzumeMCP/suzume-node-protocol>
-- 📚 Confirmed architecture spec: <https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md>
-- 🧸 Plugins: <https://github.com/SuzumeMCP/plugins>
-- 🎁 Releases: <https://github.com/SuzumeMCP/suzumemcp/releases>
-- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) · [Support](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md) · [Security](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md)
+- 🏠 Overview & specs: [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp)
+- 🖥️ Server: [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server)
+- 📡 Suzume Node Protocol: [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol)
+- 🧩 Nodes: [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes)
+- 🎛️ Consoles: [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles)
+- 🎁 Releases: [`SuzumeMCP/suzumemcp/releases`](https://github.com/SuzumeMCP/suzumemcp/releases)
+---
+
+## 🐦 About SuzumeMCP
+
+**SuzumeMCP** is an open-source, self-hosted MCP (Model Context Protocol) ecosystem — *MCP, from any device.* It brings together a single **Server**, the outbound-only **Suzume Node Protocol** (`v0.2.0`), the administrative **consoles**, and a catalog of **Nodes** that let any device or service join a Server safely.
+
+### 🏠 Repositories
+
+| Repository | Role |
+| :--- | :--- |
+| [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization profile and shared community health files (Issue / PR templates, security policy, contribution guide) |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go engine, four Profiles (MCP / Admin / API / Board), and the specifications in `docs/` |
+| [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Official Suzume Node Protocol specification and machine-readable schema bundle (`v0.2.0`) |
+| [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | Catalog registry of official and community Nodes (`registry.json`) |
+| [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | Catalog of the administrative consoles — `console-web` and `console-cli` |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | Administrator WebUI / PWA (Admin Profile) |
+| [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI-free administrator CLI with cross-OS builds |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | Umbrella repository: overview, architecture spec, API Single Source of Truth, and integrated Stable / PreRelease releases |
+| [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | Landing page, documentation site, and auto-update JSON (`/update/stable.json`, `/update/prerelease.json`) |
+| [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | APT repository metadata and public key for Debian / Ubuntu (`/apt/`) |
+| [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | DNF/RPM repository metadata and public key for Fedora / RHEL (`/rpm/`) |
+
+### 🌐 Distribution & documents
+
+- Official site: <https://suzumemcp.dttjp.com> · Organization: <https://github.com/SuzumeMCP>
+- Releases: <https://github.com/SuzumeMCP/suzumemcp/releases>
+- Auto-update JSON: `https://suzumemcp.dttjp.com/update/stable.json`, `https://suzumemcp.dttjp.com/update/prerelease.json`
+- Package repositories: `https://suzumemcp.dttjp.com/apt/` (APT), `https://suzumemcp.dttjp.com/rpm/` (DNF/RPM)
+- Shared conventions: [`REPOSITORY_LAYOUT.md`](https://github.com/SuzumeMCP/.github/blob/main/docs/REPOSITORY_LAYOUT.md) · [`CONVENTIONS.md`](https://github.com/SuzumeMCP/.github/blob/main/docs/CONVENTIONS.md)
+
+### 🤝 Contributing
+
+- [Contributing guide](https://github.com/SuzumeMCP/.github/blob/main/CONTRIBUTING.md) (Apache License 2.0 + DCO sign-off)
+- [Support](https://github.com/SuzumeMCP/.github/blob/main/SUPPORT.md) · [Security policy](https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md) · [Code of Conduct](https://github.com/SuzumeMCP/.github/blob/main/CODE_OF_CONDUCT.md)
 
 ## 🐤 Self-hosted only
 

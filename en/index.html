@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SuzumeMCP — MCP, from any device.</title>
-<meta name="description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the core engine, node protocol specification, clients, and plugins.">
+<meta name="description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the Server, the Suzume Node Protocol, administrative consoles (console-web / console-cli), and Nodes.">
 <link rel="canonical" href="https://suzumemcp.dttjp.com/en/">
 <link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/">
 <link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="SuzumeMCP — MCP, from any device.">
-<meta property="og:description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the core engine, node protocol specification, clients, and plugins.">
+<meta property="og:description" content="SuzumeMCP is an open-source MCP ecosystem bringing together the Server, the Suzume Node Protocol, administrative consoles (console-web / console-cli), and Nodes.">
 <meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -23,9 +23,10 @@
 <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
 <nav aria-label="Global">
 <a href="protocol/">Protocol</a>
+<a href="https://github.com/SuzumeMCP/nodes">Nodes</a>
+<a href="https://github.com/SuzumeMCP/consoles">Consoles</a>
 <a href="https://github.com/SuzumeMCP">GitHub</a>
 <a href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
-<a href="https://github.com/SuzumeMCP/plugins">Plugins</a>
 <span class="lang-switch" aria-label="Language switcher"><a href="../" lang="ja" hreflang="ja">JA</a><span lang="en" aria-current="true">EN</span></span>
 </nav>
 </header>
@@ -33,21 +34,23 @@
 <section class="hero">
 <img class="banner" src="../assets/banner.png" alt="SuzumeMCP" width="1728" height="576">
 <h1><span>MCP,</span> <span>from any device.</span></h1>
-<p class="lead">SuzumeMCP is an open-source project that unifies the core engine, node protocol specification, cross-platform clients, and plugins into a single ecosystem.</p>
+<p class="lead">SuzumeMCP is an open-source project that unifies the Server, the Suzume Node Protocol, administrative consoles (console-web / console-cli), and Nodes into a single ecosystem.</p>
 <div class="cta">
 <a class="btn main" href="https://github.com/SuzumeMCP">♡ GitHub Organization</a>
 <a class="btn" href="protocol/">📡 Protocol</a>
 <a class="btn" href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a>
-<a class="btn" href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes">🧩 Nodes</a>
+<a class="btn" href="https://github.com/SuzumeMCP/consoles">🖥️ Consoles</a>
 </div>
 </section>
-<div class="note"><img src="../assets/icon.svg" alt="" width="96" height="82"><div><strong>Preparing our first release ♪</strong><br>Stable and PreRelease builds will be published on <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp Releases</a>. The auto-update JSON endpoints (<code>/update/stable.json</code>, <code>/update/prerelease.json</code>) are currently unreleased placeholders.</div></div>
 <section><h2>Repositories</h2><div class="grid">
 <a class="card p" href="https://github.com/SuzumeMCP/suzumemcp"><i aria-hidden="true">🏠</i><h3>suzumemcp</h3><p>Overview, architecture spec, API definitions, and unified releases (Stable / PreRelease)</p></a>
 <a class="card l" href="https://github.com/SuzumeMCP/suzume-node-protocol"><i aria-hidden="true">📡</i><h3>suzume-node-protocol</h3><p>Official Suzume Node Protocol specification and machine-readable schemas (<code>v0.2.0</code>)</p></a>
-<a class="card s" href="https://github.com/SuzumeMCP/core"><i aria-hidden="true">💎</i><h3>core</h3><p>Core engine and shared protocol implementation (planned: Go)</p></a>
-<a class="card s" href="https://github.com/SuzumeMCP/web"><i aria-hidden="true">🫧</i><h3>web</h3><p>WebUI client</p></a>
-<a class="card p" href="https://github.com/SuzumeMCP/plugins"><i aria-hidden="true">🧸</i><h3>plugins</h3><p>Registry of official and community plugins</p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/server"><i aria-hidden="true">💎</i><h3>server</h3><p>SuzumeMCP Server: Go engine, four Profiles (MCP / Admin / API / Board), and authoritative specifications in <code>docs/</code></p></a>
+<a class="card p" href="https://github.com/SuzumeMCP/nodes"><i aria-hidden="true">🧩</i><h3>nodes</h3><p>Catalog registry of official and community Nodes (<code>registry.json</code>)</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/consoles"><i aria-hidden="true">🎛️</i><h3>consoles</h3><p>Catalog of the administrative consoles — <code>console-web</code> and <code>console-cli</code></p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/console-web"><i aria-hidden="true">🫧</i><h3>console-web</h3><p>Administrator WebUI / PWA (Admin Profile)</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/console-cli"><i aria-hidden="true">⌨️</i><h3>console-cli</h3><p><code>suzumectl</code>: GUI-free administrator CLI with cross-OS builds</p></a>
 <a class="card l" href="https://github.com/SuzumeMCP/apt"><i aria-hidden="true">🎀</i><h3>apt</h3><p>APT metadata and public key (<code>/apt/</code>)</p></a>
 <a class="card s" href="https://github.com/SuzumeMCP/rpm"><i aria-hidden="true">🍬</i><h3>rpm</h3><p>DNF/RPM metadata and public key (<code>/rpm/</code>)</p></a>
 </div></section>

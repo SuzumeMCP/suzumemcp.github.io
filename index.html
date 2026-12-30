@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SuzumeMCP — MCP を、どの端末からでも。</title>
-<meta name="description" content="SuzumeMCP は、コアエンジン・プロトコル仕様・クライアント・プラグインをひとつにまとめるオープンソース MCP プロジェクトです。">
+<meta name="description" content="SuzumeMCP は、Server・Suzume Node Protocol・管理コンソール（console-web / console-cli）・Nodes をひとつのエコシステムにまとめるオープンソース MCP プロジェクトです。">
 <link rel="canonical" href="https://suzumemcp.dttjp.com/">
 <link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/">
 <link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <meta property="og:title" content="SuzumeMCP — MCP を、どの端末からでも。">
-<meta property="og:description" content="SuzumeMCP は、コアエンジン・プロトコル仕様・クライアント・プラグインをひとつにまとめるオープンソース MCP プロジェクトです。">
+<meta property="og:description" content="SuzumeMCP は、Server・Suzume Node Protocol・管理コンソール（console-web / console-cli）・Nodes をひとつのエコシステムにまとめるオープンソース MCP プロジェクトです。">
 <meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -23,9 +23,10 @@
 <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
 <nav aria-label="グローバル">
 <a href="protocol/">Protocol</a>
+<a href="https://github.com/SuzumeMCP/nodes">Nodes</a>
+<a href="https://github.com/SuzumeMCP/consoles">Consoles</a>
 <a href="https://github.com/SuzumeMCP">GitHub</a>
 <a href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
-<a href="https://github.com/SuzumeMCP/plugins">Plugins</a>
 <span class="lang-switch" aria-label="言語切り替え"><span lang="ja" aria-current="true">JA</span><a href="en/" lang="en" hreflang="en">EN</a></span>
 </nav>
 </header>
@@ -33,21 +34,23 @@
 <section class="hero">
 <img class="banner" src="assets/banner.png" alt="SuzumeMCP" width="1728" height="576">
 <h1><span>MCP を、</span><span>どの端末からでも。</span></h1>
-<p class="lead">SuzumeMCP は、コアエンジン・プロトコル仕様・各プラットフォーム向けクライアント・プラグインをひとつのエコシステムにまとめるオープンソースプロジェクトです。</p>
+<p class="lead">SuzumeMCP は、Server・Suzume Node Protocol・管理コンソール（console-web / console-cli）・Nodes をひとつのエコシステムにまとめるオープンソースプロジェクトです。</p>
 <div class="cta">
 <a class="btn main" href="https://github.com/SuzumeMCP">♡ GitHub Organization</a>
 <a class="btn" href="protocol/">📡 Protocol</a>
 <a class="btn" href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a>
-<a class="btn" href="https://github.com/SuzumeMCP/plugins">🧸 Plugins</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes">🧩 Nodes</a>
+<a class="btn" href="https://github.com/SuzumeMCP/consoles">🖥️ Consoles</a>
 </div>
 </section>
-<div class="note"><img src="assets/icon.svg" alt="" width="96" height="82"><div><strong>ただいま初回リリースの準備中だよ ♪</strong><br>Stable / PreRelease は <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp の Releases</a> から公開されます。自動更新 JSON（<code>/update/stable.json</code>, <code>/update/prerelease.json</code>）は未リリースのプレースホルダーです。</div></div>
 <section><h2>リポジトリ</h2><div class="grid">
 <a class="card p" href="https://github.com/SuzumeMCP/suzumemcp"><i aria-hidden="true">🏠</i><h3>suzumemcp</h3><p>総合案内・アーキテクチャ仕様・API 定義・統合リリース窓口（Stable / PreRelease）</p></a>
 <a class="card l" href="https://github.com/SuzumeMCP/suzume-node-protocol"><i aria-hidden="true">📡</i><h3>suzume-node-protocol</h3><p>Suzume Node Protocol 公式仕様書・機械可読スキーマ（<code>v0.2.0</code>）</p></a>
-<a class="card s" href="https://github.com/SuzumeMCP/core"><i aria-hidden="true">💎</i><h3>core</h3><p>コアエンジン・共通プロトコル実装（予定: Go）</p></a>
-<a class="card s" href="https://github.com/SuzumeMCP/web"><i aria-hidden="true">🫧</i><h3>web</h3><p>WebUI クライアント</p></a>
-<a class="card p" href="https://github.com/SuzumeMCP/plugins"><i aria-hidden="true">🧸</i><h3>plugins</h3><p>公式＆コミュニティプラグインのレジストリ</p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/server"><i aria-hidden="true">💎</i><h3>server</h3><p>SuzumeMCP Server：Go 製エンジン、4 Profile（MCP / Admin / API / Board）と <code>docs/</code> の正本仕様</p></a>
+<a class="card p" href="https://github.com/SuzumeMCP/nodes"><i aria-hidden="true">🧩</i><h3>nodes</h3><p>公式＆コミュニティ Nodes のカタログレジストリ（<code>registry.json</code>）</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/consoles"><i aria-hidden="true">🎛️</i><h3>consoles</h3><p>管理コンソールのカタログ — <code>console-web</code> と <code>console-cli</code></p></a>
+<a class="card s" href="https://github.com/SuzumeMCP/console-web"><i aria-hidden="true">🫧</i><h3>console-web</h3><p>管理者 WebUI / PWA（Admin Profile）</p></a>
+<a class="card l" href="https://github.com/SuzumeMCP/console-cli"><i aria-hidden="true">⌨️</i><h3>console-cli</h3><p><code>suzumectl</code>：GUI 依存ゼロの管理者 CLI（クロスコンパイルで全 OS 対応）</p></a>
 <a class="card l" href="https://github.com/SuzumeMCP/apt"><i aria-hidden="true">🎀</i><h3>apt</h3><p>APT メタデータ・公開鍵（<code>/apt/</code>）</p></a>
 <a class="card s" href="https://github.com/SuzumeMCP/rpm"><i aria-hidden="true">🍬</i><h3>rpm</h3><p>DNF/RPM メタデータ・公開鍵（<code>/rpm/</code>）</p></a>
 </div></section>
