@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nodes — 仕組みとカタログ registry.json — SuzumeMCP</title>
+<meta name="description" content="SuzumeMCP の Nodes ガイド。アウトバウンド専用の Suzume Node Protocol v0.2.0、operations[] の自己申告、公式・コミュニティカタログ registry.json の案内。">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/nodes/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/nodes/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/nodes/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/nodes/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFD3E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1533" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Nodes — 仕組みとカタログ registry.json — SuzumeMCP">
+<meta property="og:description" content="SuzumeMCP の Nodes ガイド。アウトバウンド専用の Suzume Node Protocol v0.2.0、operations[] の自己申告、公式・コミュニティカタログ registry.json の案内。">
+<meta property="og:url" content="https://suzumemcp.dttjp.com/nodes/">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta property="og:image:width" content="1728">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('suzume-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../favicon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="グローバル">
+<a href="../server/">Server</a>
+<a href="./" aria-current="page">Nodes</a>
+<a href="../consoles/">Consoles</a>
+<a href="../protocol/">Protocol</a>
+<a href="../install/">Install</a>
+<a href="../errors/">Errors</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<span class="nav-tools"><span class="lang-switch" aria-label="言語切り替え"><span lang="ja" aria-current="true">JA</span><a href="../en/nodes/" lang="en" hreflang="en">EN</a></span><button class="theme-toggle" type="button" data-theme-toggle data-label-to-dark="ダークテーマに切り替え" data-label-to-light="ライトテーマに切り替え" aria-label="ダークテーマに切り替え" title="ダークテーマに切り替え">🌙</button></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">registry.json · schema_version 1 · SNP v0.2.0</span>
+<h1><span>Nodes</span></h1>
+<p class="lead">Node は、外向き接続だけで動く Suzume Node Protocol（<code>v0.2.0</code>）で端末やサービスを SuzumeMCP Server へ接続し、実行できる <code>operations[]</code> を自己申告するプログラムです。</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/nodes">🧩 GitHub Repository</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes/blob/main/registry.json">📒 registry.json</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes/issues/new?template=node_request.yml">🙋 Node Request</a>
+<a class="btn" href="../protocol/">📡 Protocol</a>
+</div>
+</section>
+<section>
+<h2>Nodes の仕組み</h2>
+<div class="panel">
+<ol class="list">
+<li><strong>アウトバウンド接続</strong> — Node から Server へ <code>/node/v0</code>（<code>Node-Protocol: 0.2</code>）で接続します。Node 側で待ち受けポートを開く必要はありません。</li>
+<li><strong>ペアリングと署名</strong> — RFC 9421 の HTTP Message Signatures と RFC 9530 の Content-Digest を標準とし、任意で HPKE（RFC 9180）の E2EE を使えます。</li>
+<li><strong>操作の広告</strong> — <code>node_type</code> のような固定分類は持たず、すべての Node が実行可能な <code>operations[]</code> を宣言します。</li>
+<li><strong>カタログと稼働インスタンスの分離</strong> — 稼働中の Server が管理する接続済み Node インスタンスと、このカタログレジストリは別物です。ここには配布可能な Node のカタログだけを置きます。</li>
+</ol>
+<p class="muted">プロトコルの詳細（制限値・バージョニング・<code>std.*</code> / <code>dev.*</code> / <code>x.*</code> のプレフィックスなど）は <a href="../protocol/">Protocol ページ</a> と正本 <a href="https://github.com/SuzumeMCP/suzume-node-protocol">suzume-node-protocol</a> を参照してください。</p>
+</div>
+</section>
+<section>
+<h2>主な特徴</h2>
+<div class="feature-grid">
+<div class="feature"><h3>アウトバウンド専用</h3><p>接続はすべて Node → Server。待ち受けポートを開かないため、NAT の内側やモバイル端末からでも安全に接続できます。</p></div>
+<div class="feature l"><h3>合成可能（ノード種別なし）</h3><p><code>node_type</code> の固定分類を持たず、実行できる <code>operations[]</code> を自己申告します。</p></div>
+<div class="feature s"><h3>すべて署名</h3><p>RFC 9421 と RFC 9530 を標準とし、任意の HPKE E2EE に対応します。</p></div>
+<div class="feature l"><h3>3 種類のプレフィックス</h3><p><code>std.*</code>（公式・安定）、<code>dev.*</code>（実験・既定 OFF）、<code>x.&lt;reverse-domain&gt;.*</code>（サードパーティ、<code>x.local.*</code> はローカル専用）。</p></div>
+<div class="feature s"><h3>headless / gui の分離</h3><p>各 Node は <code>headless</code>（GUI 依存ゼロ）と <code>gui</code>（任意）をビルド・パッケージ完全分離します。</p></div>
+<div class="feature"><h3>公式とコミュニティ</h3><p>公式 Node は <code>SuzumeMCP/node-&lt;name&gt;</code> リポジトリ、コミュニティ Node は任意の公開リポジトリで管理します。</p></div>
+</div>
+</section>
+<section>
+<h2>カタログレジストリ（registry.json）</h2>
+<div class="panel sky">
+<pre><code>{
+  "schema_version": 1,
+  "nodes": []
+}</code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th>フィールド</th><th>説明</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Node の一意な識別子（例: <code>windows</code>）</td></tr>
+<tr><td><code>name</code></td><td>表示名</td></tr>
+<tr><td><code>description</code></td><td>説明</td></tr>
+<tr><td><code>kind</code></td><td><code>official</code> または <code>community</code></td></tr>
+<tr><td><code>repo</code></td><td>リポジトリ URL（公式は <code>https://github.com/SuzumeMCP/node-&lt;name&gt;</code>）</td></tr>
+<tr><td><code>language</code></td><td>実装言語（例: <code>Go</code>, <code>TypeScript</code>, <code>Python</code>）</td></tr>
+<tr><td><code>license</code></td><td>ライセンス（例: <code>Apache-2.0</code>）</td></tr>
+<tr><td><code>versions</code></td><td>対応する SuzumeMCP のバージョン範囲</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">新規 Node の要望・登録は <code>SuzumeMCP/nodes</code> の Issue（<strong>Node Request</strong> テンプレート）から作成します。変更は Pull Request で <code>registry.json</code> を更新し、メンテナーがレビュー・マージします。</p>
+</div>
+</section>
+<section>
+<h2>正本・リンク</h2>
+<div class="panel">
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/nodes">SuzumeMCP/nodes</a>
+<a class="chip" href="https://github.com/SuzumeMCP/nodes/blob/main/registry.json">registry.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/nodes/issues/new?template=node_request.yml">Node Request テンプレート</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol">suzume-node-protocol（正本）</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.ja.md">SPEC.ja.md</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/operations.json">operations.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/errors.json">errors.json</a>
+</div>
+<p class="muted">公式・コミュニティ Node の最新一覧は <code>registry.json</code> が正本です。SuzumeMCP はセルフホスト専用です。</p>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="../server/">Server</a><a href="./">Nodes</a><a href="../consoles/">Consoles</a><a href="../protocol/">Protocol</a><a href="../install/">Install</a><a href="../errors/">Errors</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div class="copyright">© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../assets/suzume-bg.js"></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
-/* SuzumeMCP の雲背景。<script src="suzume-bg.js"></script> を読み込み、
-   要素に data-suzume-bg を付けるか、SuzumeBg(要素, 設定) を呼びます。 */
+/* SuzumeMCP 共通スクリプト
+   1) 雲背景: `<script src="…/suzume-bg.js"></script>` を読み込み、要素に data-suzume-bg を付けるか
+      SuzumeBg(要素, 設定) を呼びます。
+   2) キラキラ演出（.fx）: 全ページ共通で自動生成。背景・カード枠より手前、文字・画像より奥（CSS の z-index で制御）。
+      prefers-reduced-motion: reduce では表示しません。
+   3) ライト / ダーク手動切替: [data-theme-toggle] ボタンで data-theme を切り替え、localStorage に保存。 */
 (() => {
   const CSS = `
 .suzume-bg{position:relative;isolation:isolate;
@@ -74,6 +78,81 @@
     return () => { ro.disconnect(); layer.remove(); el.classList.remove('suzume-bg'); };
   };
 
-  const auto = () => document.querySelectorAll('[data-suzume-bg]').forEach(el => SuzumeBg(el));
-  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', auto) : auto();
+  /* ---------- 2) sparkles (全ページ共通) ---------- */
+  const SPARKS = ['✦', '♡', '✿', '★'];
+  const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+  const removeSparkles = () => {
+    document.querySelectorAll('.fx[data-suzume-fx]').forEach(n => n.remove());
+  };
+
+  const initSparkles = () => {
+    if (!document.body || document.querySelector('.fx[data-suzume-fx]')) return;
+    if (reduceMotion && reduceMotion.matches) return;
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('span');
+      s.className = 'fx';
+      s.dataset.suzumeFx = '1';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = SPARKS[i % 4];
+      s.style.cssText = `left:${Math.random() * 96}vw;font-size:${14 + Math.random() * 18}px;animation-duration:${8 + Math.random() * 9}s;animation-delay:-${Math.random() * 15}s`;
+      document.body.append(s);
+    }
+  };
+
+  const syncSparkles = () => {
+    if (reduceMotion && reduceMotion.matches) removeSparkles();
+    else initSparkles();
+  };
+  if (reduceMotion) {
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncSparkles);
+    else if (reduceMotion.addListener) reduceMotion.addListener(syncSparkles);
+  }
+
+  /* ---------- 3) light / dark toggle ---------- */
+  const THEME_KEY = 'suzume-theme';
+  const darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  const effectiveTheme = () => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'light' || attr === 'dark') return attr;
+    return darkMq && darkMq.matches ? 'dark' : 'light';
+  };
+
+  const syncThemeButtons = () => {
+    const cur = effectiveTheme();
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => {
+      b.textContent = cur === 'dark' ? '☀️' : '🌙';
+      const label = cur === 'dark'
+        ? (b.dataset.labelToLight || 'ライトテーマに切り替え')
+        : (b.dataset.labelToDark || 'ダークテーマに切り替え');
+      b.setAttribute('aria-label', label);
+      b.setAttribute('title', label);
+      b.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+    });
+  };
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* ignore */ }
+    syncThemeButtons();
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest('[data-theme-toggle]') : null;
+    if (!btn) return;
+    applyTheme(effectiveTheme() === 'dark' ? 'light' : 'dark');
+  });
+
+  if (darkMq) {
+    if (darkMq.addEventListener) darkMq.addEventListener('change', syncThemeButtons);
+    else if (darkMq.addListener) darkMq.addListener(syncThemeButtons);
+  }
+
+  const boot = () => {
+    document.querySelectorAll('[data-suzume-bg]').forEach(el => window.SuzumeBg(el));
+    initSparkles();
+    syncThemeButtons();
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', boot) : boot();
 })();

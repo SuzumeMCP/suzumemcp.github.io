@@ -34,19 +34,31 @@
 
 | Path | Contents |
 | :--- | :--- |
-| `index.html` | Japanese landing page (links to Protocol / Nodes / Consoles / GitHub Org / Releases) |
+| `index.html` | Japanese landing page (links to Server / Nodes / Consoles / Protocol / Install / Errors) |
 | `en/index.html` | English landing page |
+| `server/index.html`, `en/server/index.html` | SuzumeMCP Server overview: 4 Profiles, `server/docs/` sources, 146 error codes, compatibility summary |
+| `nodes/index.html`, `en/nodes/index.html` | Nodes guide: outbound SNP `v0.2.0`, `operations[]`, catalog `registry.json` |
+| `consoles/index.html`, `en/consoles/index.html` | Consoles guide: `console-web` vs `console-cli` (`suzumectl`), native app policy |
+| `install/index.html`, `en/install/index.html` | Install guide: Releases, APT, RPM, auto-update JSON, pre-release status, self-hosted only |
+| `errors/index.html`, `en/errors/index.html` | Error code search page (146 codes, namespace filters, `?code=` / `?q=` deep links) |
 | `protocol/index.html` | Japanese Suzume Node Protocol overview page (`/protocol/`) |
 | `en/protocol/index.html` | English Suzume Node Protocol overview page (`/en/protocol/`) |
 | `update/stable.json` | Auto-update JSON for the stable channel |
 | `update/prerelease.json` | Auto-update JSON for the pre-release channel |
-| `assets/style.css` | Shared stylesheet for all JA/EN pages |
-| `assets/suzume-bg.js` | Shared dreamy cloud background |
-| `assets/icon.svg` | Shared icon (also used as the favicon) |
-| `assets/banner.png` | Banner for the hero and OGP |
+| `assets/icon.svg` | Original bird SVG (source artwork; `favicon.svg` adds the background layer to it) |
+| `assets/style.css` | Shared stylesheet for all JA/EN pages (light/dark themes, glass panels, responsive) |
+| `assets/suzume-bg.js` | Shared cloud background, sparkle effect (`.fx`) and light/dark toggle |
+| `assets/errors.js` | Client-side search/filter logic for `/errors/` and `/en/errors/` |
+| `assets/errors-data.json` | Machine-generated error catalog (146 codes) read by the Errors pages |
+| `favicon.ico` | 48×48 favicon (root) |
+| `favicon.svg` | Vector favicon: the existing bird SVG (`assets/icon.svg`) with a pastel background layer, keeping the original bird size, placement and `viewBox` |
+| `assets/banner-960.webp`, `assets/banner-1440.webp` | Hero banner in WebP, loaded by every page with `srcset`/`sizes` |
+| `assets/banner.png` | Kept only for SNS `og:image` / `twitter:image` compatibility (not loaded on HTML pages) |
+| `scripts/build_errors_json.py` | Standard-library generator that parses `server/docs/suzumemcp-errors-draft.md` (or a JSON catalog) into `assets/errors-data.json` |
 | `CNAME` | Custom domain `suzumemcp.dttjp.com` |
 | `.nojekyll` | Disables Jekyll processing (files are served as-is) |
-| `.github/workflows/pages.yml` | Workflow that deploys to GitHub Pages on push to `main` |
+| `.github/workflows/pages.yml` | Build (best-effort error catalog sync) and deploy to GitHub Pages on push to `main` |
+| `.github/workflows/sync-errors.yml` | Daily / manual sync of `assets/errors-data.json` from `SuzumeMCP/server` (downgrade-guarded) |
 | `LICENSE` | Apache License 2.0 (verbatim official English text) |
 | `NOTICE` | Copyright notice and reference to the trademark policy (`TRADEMARK.md` in `.github`) |
 | `README.md` | This file (English) |

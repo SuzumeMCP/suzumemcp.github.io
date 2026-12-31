@@ -34,19 +34,31 @@
 
 | パス | 内容 |
 | :--- | :--- |
-| `index.html` | 日本語ランディングページ（Protocol / Nodes / Consoles / GitHub Org / Releases へのリンク） |
+| `index.html` | 日本語ランディングページ（Server / Nodes / Consoles / Protocol / Install / Errors へのリンク） |
 | `en/index.html` | 英語ランディングページ |
+| `server/index.html`・`en/server/index.html` | SuzumeMCP Server 概要（4 Profile・`server/docs/` 正本案内・146 件のエラー体系・互換性の要約） |
+| `nodes/index.html`・`en/nodes/index.html` | Nodes ガイド（アウトバウンド SNP `v0.2.0`・`operations[]`・カタログ `registry.json`） |
+| `consoles/index.html`・`en/consoles/index.html` | Consoles ガイド（`console-web` と `console-cli`（`suzumectl`）の使い分け・将来のネイティブアプリ方針） |
+| `install/index.html`・`en/install/index.html` | Install ガイド（Releases・APT・RPM・自動更新 JSON・初回リリース前の状態・セルフホスト専用） |
+| `errors/index.html`・`en/errors/index.html` | エラーコード検索ページ（146 件・名前空間フィルタ・`?code=` / `?q=` 直リンク） |
 | `protocol/index.html` | 日本語 Suzume Node Protocol 概要ページ（`/protocol/`） |
 | `en/protocol/index.html` | 英語 Suzume Node Protocol 概要ページ（`/en/protocol/`） |
 | `update/stable.json` | 安定版チャンネルの自動更新 JSON |
 | `update/prerelease.json` | 準安定版チャンネルの自動更新 JSON |
-| `assets/style.css` | 全ページ共通スタイルシート |
-| `assets/suzume-bg.js` | 共通のゆめかわ雲背景 |
-| `assets/icon.svg` | 共通アイコン（favicon 兼用） |
-| `assets/banner.png` | ヒーロー・OGP 用バナー |
+| `assets/icon.svg` | 既存の鳥 SVG（元アート。`favicon.svg` はこれに背景レイヤーを足したもの） |
+| `assets/style.css` | 全ページ共通スタイルシート（ライト/ダークテーマ・ガラスパネル・スマホ対応） |
+| `assets/suzume-bg.js` | 共通のゆめかわ雲背景・キラキラ演出（`.fx`）・ライト/ダーク切替 |
+| `assets/errors.js` | `/errors/`・`/en/errors/` のクライアント側検索・フィルタ処理 |
+| `assets/errors-data.json` | エラー検索ページが読む機械生成データ（146 件） |
+| `favicon.ico` | 48×48 の favicon（ルート直下） |
+| `favicon.svg` | ベクター favicon：既存の鳥 SVG（`assets/icon.svg`）にパステル背景レイヤーを敷いたもの（鳥の大きさ・配置・`viewBox` はそのまま） |
+| `assets/banner-960.webp`・`assets/banner-1440.webp` | ヒーローバナーの WebP（全ページが `srcset` / `sizes` で読み込み） |
+| `assets/banner.png` | SNS の `og:image` / `twitter:image` 互換用にのみ残置（HTML 画面では読み込まない） |
+| `scripts/build_errors_json.py` | `server/docs/suzumemcp-errors-draft.md`（または JSON カタログ）から `assets/errors-data.json` を生成する標準ライブラリのみのスクリプト |
 | `CNAME` | カスタムドメイン `suzumemcp.dttjp.com` |
 | `.nojekyll` | Jekyll の処理を無効化（ファイルをそのまま配信） |
-| `.github/workflows/pages.yml` | `main` への push で GitHub Pages にデプロイするワークフロー |
+| `.github/workflows/pages.yml` | `main` への push でエラーカタログのベストエフォート同期を行ってから GitHub Pages にデプロイするワークフロー |
+| `.github/workflows/sync-errors.yml` | `SuzumeMCP/server` から `assets/errors-data.json` を日次／手動同期（ダウングレードガード付き） |
 | `LICENSE` | Apache License 2.0（公式の英語原文そのまま） |
 | `NOTICE` | 著作権表示と商標方針への参照（商標方針は `.github` の `TRADEMARK.md`） |
 | `README.md` | 英語版 README（English） |
