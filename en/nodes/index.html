@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nodes — how it works and the registry.json catalog — SuzumeMCP</title>
+<meta name="description" content="SuzumeMCP Nodes guide: outbound-only Suzume Node Protocol v0.2.0, self-declared operations[], and the official/community catalog registry.json.">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/en/nodes/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/nodes/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/nodes/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/nodes/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFD3E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1533" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Nodes — how it works and the registry.json catalog — SuzumeMCP">
+<meta property="og:description" content="SuzumeMCP Nodes guide: outbound-only Suzume Node Protocol v0.2.0, self-declared operations[], and the official/community catalog registry.json.">
+<meta property="og:url" content="https://suzumemcp.dttjp.com/en/nodes/">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta property="og:image:width" content="1728">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('suzume-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../../favicon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="Global">
+<a href="../server/">Server</a>
+<a href="./" aria-current="page">Nodes</a>
+<a href="../consoles/">Consoles</a>
+<a href="../protocol/">Protocol</a>
+<a href="../install/">Install</a>
+<a href="../errors/">Errors</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<span class="nav-tools"><span class="lang-switch" aria-label="Language switcher"><a href="../../nodes/" lang="ja" hreflang="ja">JA</a><span lang="en" aria-current="true">EN</span></span><button class="theme-toggle" type="button" data-theme-toggle data-label-to-dark="Switch to dark theme" data-label-to-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme">🌙</button></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">registry.json · schema_version 1 · SNP v0.2.0</span>
+<h1><span>Nodes</span></h1>
+<p class="lead">A Node is a program that connects a device or service to a SuzumeMCP Server over the outbound-only Suzume Node Protocol (<code>v0.2.0</code>) and declares the <code>operations[]</code> it can perform.</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/nodes">🧩 GitHub Repository</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes/blob/main/registry.json">📒 registry.json</a>
+<a class="btn" href="https://github.com/SuzumeMCP/nodes/issues/new?template=node_request.yml">🙋 Node Request</a>
+<a class="btn" href="../protocol/">📡 Protocol</a>
+</div>
+</section>
+<section>
+<h2>How Nodes Work</h2>
+<div class="panel">
+<ol class="list">
+<li><strong>Outbound connection</strong> — the Node dials the Server at <code>/node/v0</code> (<code>Node-Protocol: 0.2</code>). It never opens an inbound listening port.</li>
+<li><strong>Pairing and signatures</strong> — RFC 9421 HTTP Message Signatures and RFC 9530 Content-Digest are standard, with optional HPKE (RFC 9180) end-to-end encryption.</li>
+<li><strong>Advertised operations</strong> — there is no fixed <code>node_type</code> enum; every Node declares the <code>operations[]</code> it supports.</li>
+<li><strong>Catalog vs. live instances</strong> — connected Node instances managed by a running Server are separate from this catalog registry, which holds distributable Node entries only.</li>
+</ol>
+<p class="muted">For protocol details (limits, versioning, <code>std.*</code> / <code>dev.*</code> / <code>x.*</code> prefixes), see the <a href="../protocol/">Protocol page</a> and the canonical <a href="https://github.com/SuzumeMCP/suzume-node-protocol">suzume-node-protocol</a> repository.</p>
+</div>
+</section>
+<section>
+<h2>Key Characteristics</h2>
+<div class="feature-grid">
+<div class="feature"><h3>Outbound only</h3><p>All connections go from Node to Server. No listening port is opened, so nodes behind NAT or on mobile devices can connect safely.</p></div>
+<div class="feature l"><h3>Composable, no node types</h3><p>No fixed <code>node_type</code> classification — nodes declare the <code>operations[]</code> they can run.</p></div>
+<div class="feature s"><h3>Signed everything</h3><p>RFC 9421 and RFC 9530 by default, with optional HPKE E2EE.</p></div>
+<div class="feature l"><h3>Three prefixes</h3><p><code>std.*</code> (official stable), <code>dev.*</code> (experimental, default off), and <code>x.&lt;reverse-domain&gt;.*</code> (third-party; <code>x.local.*</code> is local-only).</p></div>
+<div class="feature s"><h3>headless / gui split</h3><p>Every Node keeps <code>headless</code> (zero GUI dependency) and <code>gui</code> (optional) builds and packages fully separate.</p></div>
+<div class="feature"><h3>Official and community</h3><p>Official Nodes live in <code>SuzumeMCP/node-&lt;name&gt;</code> repositories; community Nodes can live in any public repository.</p></div>
+</div>
+</section>
+<section>
+<h2>Catalog Registry (registry.json)</h2>
+<div class="panel sky">
+<pre><code>{
+  "schema_version": 1,
+  "nodes": []
+}</code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Unique Node identifier (e.g. <code>windows</code>)</td></tr>
+<tr><td><code>name</code></td><td>Display name</td></tr>
+<tr><td><code>description</code></td><td>Description</td></tr>
+<tr><td><code>kind</code></td><td><code>official</code> or <code>community</code></td></tr>
+<tr><td><code>repo</code></td><td>Repository URL (official: <code>https://github.com/SuzumeMCP/node-&lt;name&gt;</code>)</td></tr>
+<tr><td><code>language</code></td><td>Implementation language (e.g. <code>Go</code>, <code>TypeScript</code>, <code>Python</code>)</td></tr>
+<tr><td><code>license</code></td><td>License (e.g. <code>Apache-2.0</code>)</td></tr>
+<tr><td><code>versions</code></td><td>Supported SuzumeMCP version range</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Request a new Node or register an existing one via an issue in <code>SuzumeMCP/nodes</code> using the <strong>Node Request</strong> template. Changes are made by pull request updating <code>registry.json</code>, reviewed and merged by maintainers.</p>
+</div>
+</section>
+<section>
+<h2>Canonical Links</h2>
+<div class="panel">
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/nodes">SuzumeMCP/nodes</a>
+<a class="chip" href="https://github.com/SuzumeMCP/nodes/blob/main/registry.json">registry.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/nodes/issues/new?template=node_request.yml">Node Request template</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol">suzume-node-protocol (canonical)</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/SPEC.md">SPEC.md</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/operations.json">operations.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzume-node-protocol/blob/main/errors.json">errors.json</a>
+</div>
+<p class="muted">The current list of official and community Nodes is authoritative in <code>registry.json</code>. SuzumeMCP is self-hosted only.</p>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="../server/">Server</a><a href="./">Nodes</a><a href="../consoles/">Consoles</a><a href="../protocol/">Protocol</a><a href="../install/">Install</a><a href="../errors/">Errors</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div class="copyright">© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../../assets/suzume-bg.js"></script>
+</body>
+</html>

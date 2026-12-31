@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Consoles — console-web と console-cli（suzumectl） — SuzumeMCP</title>
+<meta name="description" content="SuzumeMCP の管理コンソールガイド。console-web と console-cli（suzumectl）の役割分担・使い分け・将来のネイティブアプリ方針。">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/consoles/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/consoles/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/consoles/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/consoles/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFD3E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1533" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Consoles — console-web と console-cli（suzumectl） — SuzumeMCP">
+<meta property="og:description" content="SuzumeMCP の管理コンソールガイド。console-web と console-cli（suzumectl）の役割分担・使い分け・将来のネイティブアプリ方針。">
+<meta property="og:url" content="https://suzumemcp.dttjp.com/consoles/">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta property="og:image:width" content="1728">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('suzume-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../favicon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="グローバル">
+<a href="../server/">Server</a>
+<a href="../nodes/">Nodes</a>
+<a href="./" aria-current="page">Consoles</a>
+<a href="../protocol/">Protocol</a>
+<a href="../install/">Install</a>
+<a href="../errors/">Errors</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<span class="nav-tools"><span class="lang-switch" aria-label="言語切り替え"><span lang="ja" aria-current="true">JA</span><a href="../en/consoles/" lang="en" hreflang="en">EN</a></span><button class="theme-toggle" type="button" data-theme-toggle data-label-to-dark="ダークテーマに切り替え" data-label-to-light="ライトテーマに切り替え" aria-label="ダークテーマに切り替え" title="ダークテーマに切り替え">🌙</button></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">console-web · console-cli (suzumectl) · Console Profile /console/v0</span>
+<h1><span>Consoles</span></h1>
+<p class="lead">管理コンソールは <code>console-web</code> と <code>console-cli</code>（<code>suzumectl</code>）の 2 つ。どちらも SuzumeMCP Server の <strong>Console Profile</strong>（<code>/console/v0</code>）を操作し、パスワードレスな Console 認証を共有します。</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/consoles">🎛️ consoles（カタログ）</a>
+<a class="btn" href="https://github.com/SuzumeMCP/console-web">🫧 console-web</a>
+<a class="btn" href="https://github.com/SuzumeMCP/console-cli">⌨️ console-cli</a>
+<a class="btn" href="../server/">💎 Server</a>
+</div>
+</section>
+<section>
+<h2>2 つのコンソール</h2>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>コンソール</th><th>形態</th><th>主な役割</th><th>特徴</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>console-web</strong></td>
+<td>管理者 WebUI / PWA</td>
+<td>同一オリジン配信のブラウザ体験。OAuth 承認・DCR クライアントの確認・grants と guardrails・Nodes・ファイル・サーバー設定をブラウザから操作</td>
+<td>WebAuthn / Passkey 優先＋TOTP フォールバック＋ECDSA P-256 端末鍵のパスワードレス認証。Web Locks API / <code>BroadcastChannel</code> でトークン更新をシングルフライト化。<code>__Host-</code> 付き <code>HttpOnly; Secure; SameSite=Strict</code> Cookie＋CSRF / <code>Origin</code> 検証</td>
+</tr>
+<tr>
+<td><strong>console-cli</strong><br><code>suzumectl</code></td>
+<td>管理者 CLI（GUI 依存ゼロ）</td>
+<td>ローカル復旧・OAuth 承認・SSH 経由のリモート管理。1 リポジトリのクロスコンパイルで全 OS に対応</td>
+<td><code>/run/suzumemcp/console.sock</code>（mode <code>0600</code>・owner <code>suzumemcp</code>・<code>SO_PEERCRED</code> で OS ユーザー <code>suzumemcp</code> または root に限定）。<code>suzumectl admin recover</code>、<code>suzumectl oauth code approve</code>、<code>suzumectl oauth dcr pending | approve | deny</code>。端末鍵 ECDSA P-256（RFC 9421 <code>tag: "suzume-console"</code>・DPoP <code>ES256</code>）、TCP 待ち受けなし</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="muted">どちらのコンソールも Console Profile（<code>/console/v0</code>）を操作し、パスワードレスな Console 認証（<code>session_cookie_csrf</code> / <code>device_key_dpop</code> / <code>device_key_rfc9421</code>）を共有します。</p>
+</div>
+</section>
+<section>
+<h2>使い分け</h2>
+<div class="feature-grid">
+<div class="feature"><h3>日常の運用は console-web</h3><p>OAuth 管理（フィッシング警告付きの 8 桁コード照会と常時 2 ステップの承認／却下、DCR クライアントの承認一覧）、主体・grants・guardrails・Nodes・ファイル・設定をブラウザから扱います。</p></div>
+<div class="feature l"><h3>ローカル復旧と承認は console-cli</h3><p><code>suzumectl admin recover</code> で MFA を紛失した管理者を復旧し、既存の全セッションと Refresh Token を失効させて監査ログに記録します。8 桁コードの決裁（<code>oauth code approve</code>）と DCR クライアントの確認（<code>oauth dcr pending | approve | deny</code>）もローカル端末から行えます。</p></div>
+<div class="feature s"><h3>SSH 経由のリモート管理は console-cli</h3><p>別端末からの管理は SSH のみ（サーバー管理者に限定）。SSH 経由のリモート管理には ECDSA P-256 の端末鍵認証（RFC 9421 <code>ecdsa-p256-sha256</code>・<code>tag: "suzume-console"</code>／DPoP <code>ES256</code>）を使い、TCP の待ち受けポートは開きません。</p></div>
+<div class="feature"><h3>重要操作は単発消費の reauth</h3><p>どちらのコンソールも、重要操作には <code>target_id</code> に紐づく単発消費の <code>reauth</code>（<code>X-Suzume-Reauth</code>）が必須です。認証は WebAuthn / Passkey 優先、TOTP フォールバック、ECDSA P-256 端末鍵に対応します。</p></div>
+</div>
+</section>
+<section>
+<h2>将来のネイティブアプリ方針</h2>
+<div class="panel pink">
+<ul class="list">
+<li>Android / iOS などのネイティブアプリを作る予定です。</li>
+<li>古いネイティブアプリのサポート期間は、廃止告知から <strong>6 か月以上</strong>（<code>Deprecation</code> / <code>Sunset</code> ヘッダ、<code>profile.status: "deprecated"</code> の告知から数える）。</li>
+<li>各コンソール（<code>console-web</code> / <code>console-cli</code> / 将来のネイティブアプリ）は接続時に <code>GET /api/v0/meta</code> を確認し、<code>api_version</code>・<code>features</code> から自分の対応範囲を判断します（対応外の機能は呼び出しません）。</li>
+<li>リアルタイム配信は必要になるまで SSE のみです（<code>/console/v0/events</code>）。</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>カタログと正本</h2>
+<div class="panel">
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/consoles">SuzumeMCP/consoles</a>
+<a class="chip" href="https://github.com/SuzumeMCP/consoles/blob/main/registry.json">consoles/registry.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/console-web">SuzumeMCP/console-web</a>
+<a class="chip" href="https://github.com/SuzumeMCP/console-cli">SuzumeMCP/console-cli</a>
+<a class="chip" href="https://github.com/SuzumeMCP/server/blob/main/docs/suzumemcp-compatibility.md">suzumemcp-compatibility.md</a>
+<a class="chip" href="https://github.com/SuzumeMCP/server/blob/main/docs/suzumemcp-spec-oauth-and-files.md">suzumemcp-spec-oauth-and-files.md</a>
+</div>
+<p class="muted">console-web と console-cli は正本を持たず、<code>server/docs/</code> の仕様への案内・カタログ・公開を担います。</p>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="../server/">Server</a><a href="../nodes/">Nodes</a><a href="./">Consoles</a><a href="../protocol/">Protocol</a><a href="../install/">Install</a><a href="../errors/">Errors</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div class="copyright">© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../assets/suzume-bg.js"></script>
+</body>
+</html>

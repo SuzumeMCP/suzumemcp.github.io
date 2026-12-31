@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Install — Releases・APT・RPM・自動更新 JSON — SuzumeMCP</title>
+<meta name="description" content="SuzumeMCP の導入手順。GitHub Releases（Stable / PreRelease）、APT・DNF/RPM リポジトリ、自動更新 JSON、初回リリース前の状態とセルフホスト専用方針。">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/install/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/install/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/install/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/install/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFD3E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1533" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Install — Releases・APT・RPM・自動更新 JSON — SuzumeMCP">
+<meta property="og:description" content="SuzumeMCP の導入手順。GitHub Releases（Stable / PreRelease）、APT・DNF/RPM リポジトリ、自動更新 JSON、初回リリース前の状態とセルフホスト専用方針。">
+<meta property="og:url" content="https://suzumemcp.dttjp.com/install/">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta property="og:image:width" content="1728">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('suzume-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../favicon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="グローバル">
+<a href="../server/">Server</a>
+<a href="../nodes/">Nodes</a>
+<a href="../consoles/">Consoles</a>
+<a href="../protocol/">Protocol</a>
+<a href="./" aria-current="page">Install</a>
+<a href="../errors/">Errors</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<span class="nav-tools"><span class="lang-switch" aria-label="言語切り替え"><span lang="ja" aria-current="true">JA</span><a href="../en/install/" lang="en" hreflang="en">EN</a></span><button class="theme-toggle" type="button" data-theme-toggle data-label-to-dark="ダークテーマに切り替え" data-label-to-light="ライトテーマに切り替え" aria-label="ダークテーマに切り替え" title="ダークテーマに切り替え">🌙</button></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">Releases · APT · RPM · auto-update JSON</span>
+<h1><span>Install</span></h1>
+<p class="lead">SuzumeMCP は GitHub Releases（統合 Stable / PreRelease）、APT / DNF(RPM) リポジトリ、自動更新 JSON で配布されます。セルフホスト専用で、公式のクラウド版・ホスト版・SaaS 版はありません。</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzumemcp">🏠 suzumemcp</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">📚 architecture.md</a>
+</div>
+</section>
+<section>
+<div class="panel pink">
+<h3>現在の状態（初回リリース前）</h3>
+<ul class="list">
+<li><code>update/stable.json</code> と <code>update/prerelease.json</code> は、まだ初回リリースが無いため <code>status: "no_release_yet"</code>・<code>version: "0.0.0"</code> のプレースホルダです。</li>
+<li>APT / RPM の公開鍵 <code>gpg.key</code>（<code>https://suzumemcp.dttjp.com/apt/gpg.key</code>・<code>/rpm/gpg.key</code>）は、初回リリース時に <code>gh-pages</code> へ配置されます。それまでは未配置のため取得できません。</li>
+<li>公開されているパッケージとバージョンは <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp の Releases</a> で確認できます。</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>リリースチャンネル</h2>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>階層</th><th>公開場所</th><th>対象</th><th>配布</th></tr></thead>
+<tbody>
+<tr><td><strong>1. 安定版（Stable）</strong></td><td><code>suzumemcp</code> の通常 Release（例: <code>v1.0.0</code>）</td><td>全コンポーネントの整合性が取れた一般向け正式版</td><td>自動更新（Stable）・APT（<code>stable</code>）・DNF（<code>stable</code>）・AUR（<code>suzumemcp-bin</code>）</td></tr>
+<tr><td><strong>2. 準安定版（PreRelease）</strong></td><td><code>suzumemcp</code> の Pre-release（例: <code>v1.1.0-rc.1</code>）</td><td>新機能テスト用の先行統合ビルド</td><td>自動更新（PreRelease）・APT（<code>prerelease</code>）・DNF（<code>prerelease</code>）・AUR（<code>suzumemcp-beta-bin</code>）</td></tr>
+<tr><td><strong>3. 実験版・開発版（Alpha / Nightly）</strong></td><td>各個別リポジトリの Releases（例: <code>server</code> の <code>v1.1.0-alpha.1</code>）</td><td>単体コンポーネントの実験ビルド</td><td>手動ダウンロードのみ（自動更新・パッケージリポジトリには流しません）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">リダイレクト・直リンク先には <code>releases/latest/</code> を使わず、必ずタグ名を含む <code>releases/download/&lt;tag&gt;/</code> を使用します（PreRelease 対応および APT の SHA256 ハッシュ整合のため）。</p>
+</div>
+</section>
+<section>
+<h2>Releases と自動更新 JSON</h2>
+<div class="panel sky">
+<p style="margin-top:0">統合リリース（Server と全コンポーネントの整合が取れた Stable / PreRelease）は <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp の Releases</a> から公開されます。コンポーネント単体のビルドは、各リポジトリの Releases から公開されます。</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>エンドポイント</th><th>配信元</th></tr></thead>
+<tbody>
+<tr><td><code>https://suzumemcp.dttjp.com/update/stable.json</code></td><td>GitHub Pages（自動更新・Stable チャンネル）</td></tr>
+<tr><td><code>https://suzumemcp.dttjp.com/update/prerelease.json</code></td><td>GitHub Pages（自動更新・PreRelease チャンネル）</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code>{
+  "channel": "stable",
+  "version": "1.0.0",
+  "published_at": "2026-12-27T00:00:00Z",
+  "release_notes_url": "https://github.com/SuzumeMCP/suzumemcp/releases/tag/v1.0.0",
+  "assets": {
+    "linux-amd64": { "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-linux-amd64", "sha256": "&lt;SHA256_HASH&gt;" },
+    "linux-arm64": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" },
+    "windows-amd64": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" },
+    "android": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" }
+  }
+}</code></pre>
+<p class="muted">PreRelease チャンネルのクライアントは <code>prerelease.json</code> と <code>stable.json</code> の両方を確認し、SemVer 比較で新しい方を採用します（<code>rc</code> から正式版へ自動移行できるようにするため）。これらのファイルは、Stable / PreRelease が公開されたときに CI が生成します。</p>
+</div>
+</section>
+<section>
+<h2>APT（Debian / Ubuntu）</h2>
+<div class="panel">
+<p style="margin-top:0">配信 URL は <code>https://suzumemcp.dttjp.com/apt/</code>。スイートは <code>stable</code> と <code>prerelease</code> です。<code>.deb</code> 本体は <code>SuzumeMCP/suzumemcp</code> の Releases に置き、<code>/apt/pool/*</code> から Cloudflare Redirect Rule（302）で転送します。<code>Release</code> / <code>InRelease</code> は GPG 署名します。</p>
+<pre><code>sudo install -d /usr/share/keyrings
+curl -fsSL https://suzumemcp.dttjp.com/apt/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
+
+# 安定版
+echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
+
+# 準安定版を使う場合
+# echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt prerelease main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
+
+sudo apt update</code></pre>
+<p class="muted">公開鍵 <code>/apt/gpg.key</code> は初回リリース時に配置されます（それまでは取得できません）。</p>
+<div class="source-links"><a class="chip" href="https://github.com/SuzumeMCP/apt">SuzumeMCP/apt</a></div>
+</div>
+</section>
+<section>
+<h2>DNF / RPM（Fedora / RHEL）</h2>
+<div class="panel">
+<p style="margin-top:0">配信 URL は <code>https://suzumemcp.dttjp.com/rpm/</code>（<code>stable/</code>・<code>prerelease/</code>）。<code>.rpm</code> 本体は Releases に置き、<code>createrepo_c --location-prefix</code> で生成したメタデータから Releases を直リンクします。<code>.rpm</code> 本体への GPG 署名（<code>rpm --addsign</code>）と <code>repodata/repomd.xml</code> への署名（<code>repomd.xml.asc</code>）を必須とします。</p>
+<pre><code># /etc/yum.repos.d/suzumemcp.repo
+[suzumemcp-stable]
+name=SuzumeMCP (Stable)
+baseurl=https://suzumemcp.dttjp.com/rpm/stable/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+
+[suzumemcp-prerelease]
+name=SuzumeMCP (PreRelease)
+baseurl=https://suzumemcp.dttjp.com/rpm/prerelease/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key</code></pre>
+<p class="muted">公開鍵 <code>/rpm/gpg.key</code> は初回リリース時に配置されます（それまでは取得できません）。</p>
+<div class="source-links"><a class="chip" href="https://github.com/SuzumeMCP/rpm">SuzumeMCP/rpm</a></div>
+</div>
+</section>
+<section>
+<h2>セルフホスト専用</h2>
+<div class="panel pink">
+<p style="margin-top:0"><strong>SuzumeMCP はセルフホスト専用のソフトウェアです。</strong> 公式のクラウド版・ホスト版・マネージド SaaS 版は存在しません。自前のサーバーでの運用・改修・組み込みは Apache License 2.0 の下で歓迎しますが、公式サービスであるかのように表示したり、公式の推奨・提携を示唆したりしないでください（詳しくは <a href="https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md">TRADEMARK.md</a>）。</p>
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp">SuzumeMCP/suzumemcp</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">architecture.md</a>
+<a class="chip" href="../update/stable.json">update/stable.json</a>
+<a class="chip" href="../update/prerelease.json">update/prerelease.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/apt">SuzumeMCP/apt</a>
+<a class="chip" href="https://github.com/SuzumeMCP/rpm">SuzumeMCP/rpm</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="../server/">Server</a><a href="../nodes/">Nodes</a><a href="../consoles/">Consoles</a><a href="../protocol/">Protocol</a><a href="./">Install</a><a href="../errors/">Errors</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div class="copyright">© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../assets/suzume-bg.js"></script>
+</body>
+</html>

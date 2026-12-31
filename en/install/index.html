@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Install — Releases, APT, RPM and auto-update JSON — SuzumeMCP</title>
+<meta name="description" content="How to install SuzumeMCP: GitHub Releases (Stable / PreRelease), APT and DNF/RPM repositories, auto-update JSON, pre-release status, and self-hosted-only policy.">
+<link rel="canonical" href="https://suzumemcp.dttjp.com/en/install/">
+<link rel="alternate" hreflang="ja" href="https://suzumemcp.dttjp.com/install/">
+<link rel="alternate" hreflang="en" href="https://suzumemcp.dttjp.com/en/install/">
+<link rel="alternate" hreflang="x-default" href="https://suzumemcp.dttjp.com/install/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFD3E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1533" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Install — Releases, APT, RPM and auto-update JSON — SuzumeMCP">
+<meta property="og:description" content="How to install SuzumeMCP: GitHub Releases (Stable / PreRelease), APT and DNF/RPM repositories, auto-update JSON, pre-release status, and self-hosted-only policy.">
+<meta property="og:url" content="https://suzumemcp.dttjp.com/en/install/">
+<meta property="og:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<meta property="og:image:width" content="1728">
+<meta property="og:image:height" content="576">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://suzumemcp.dttjp.com/assets/banner.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem('suzume-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+</head>
+<body data-suzume-bg>
+<div class="wrap">
+<header class="pill">
+<a class="brand" href="../"><img src="../../favicon.svg" alt="" width="44" height="38">Suzume<b>MCP</b></a>
+<nav aria-label="Global">
+<a href="../server/">Server</a>
+<a href="../nodes/">Nodes</a>
+<a href="../consoles/">Consoles</a>
+<a href="../protocol/">Protocol</a>
+<a href="./" aria-current="page">Install</a>
+<a href="../errors/">Errors</a>
+<a href="https://github.com/SuzumeMCP">GitHub</a>
+<span class="nav-tools"><span class="lang-switch" aria-label="Language switcher"><a href="../../install/" lang="ja" hreflang="ja">JA</a><span lang="en" aria-current="true">EN</span></span><button class="theme-toggle" type="button" data-theme-toggle data-label-to-dark="Switch to dark theme" data-label-to-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme">🌙</button></span>
+</nav>
+</header>
+<main>
+<section class="hero compact">
+<span class="badge">Releases · APT · RPM · auto-update JSON</span>
+<h1><span>Install</span></h1>
+<p class="lead">SuzumeMCP is distributed through GitHub Releases (unified Stable / PreRelease), APT / DNF(RPM) repositories, and auto-update JSON files. It is self-hosted only: there is no official cloud, hosted or SaaS edition.</p>
+<div class="cta">
+<a class="btn main" href="https://github.com/SuzumeMCP/suzumemcp/releases">🎁 Releases</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzumemcp">🏠 suzumemcp</a>
+<a class="btn" href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">📚 architecture.md</a>
+</div>
+</section>
+<section>
+<div class="panel pink">
+<h3>Current status (before the first release)</h3>
+<ul class="list">
+<li><code>update/stable.json</code> and <code>update/prerelease.json</code> are placeholders with <code>status: "no_release_yet"</code> and <code>version: "0.0.0"</code>, because no release has been published yet.</li>
+<li>The APT / RPM public key <code>gpg.key</code> (<code>https://suzumemcp.dttjp.com/apt/gpg.key</code>, <code>/rpm/gpg.key</code>) is placed on <code>gh-pages</code> at the first release. Until then it is not present and cannot be fetched.</li>
+<li>Published packages and versions are listed on <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp Releases</a>.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Release Channels</h2>
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tier</th><th>Published at</th><th>Target</th><th>Distribution</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Stable</strong></td><td>Regular Release of <code>suzumemcp</code> (e.g. <code>v1.0.0</code>)</td><td>General release with all components consistent</td><td>Auto-update (Stable), APT (<code>stable</code>), DNF (<code>stable</code>), AUR (<code>suzumemcp-bin</code>)</td></tr>
+<tr><td><strong>2. PreRelease</strong></td><td>Pre-release of <code>suzumemcp</code> (e.g. <code>v1.1.0-rc.1</code>)</td><td>Preview integration builds for testing new features</td><td>Auto-update (PreRelease), APT (<code>prerelease</code>), DNF (<code>prerelease</code>), AUR (<code>suzumemcp-beta-bin</code>)</td></tr>
+<tr><td><strong>3. Alpha / Nightly</strong></td><td>Releases of individual repositories (e.g. <code>server</code> <code>v1.1.0-alpha.1</code>)</td><td>Experimental single-component builds</td><td>Manual download only (never auto-update or package repositories)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="muted">Redirects and direct links never use <code>releases/latest/</code>; they always use <code>releases/download/&lt;tag&gt;/</code> (for PreRelease support and APT SHA256 consistency).</p>
+</div>
+</section>
+<section>
+<h2>Releases and Auto-Update JSON</h2>
+<div class="panel sky">
+<p style="margin-top:0">Unified releases (Stable / PreRelease where the Server and all components are consistent) are published from <a href="https://github.com/SuzumeMCP/suzumemcp/releases">SuzumeMCP/suzumemcp Releases</a>. Single-component builds are published from each component repository's Releases.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Endpoint</th><th>Served from</th></tr></thead>
+<tbody>
+<tr><td><code>https://suzumemcp.dttjp.com/update/stable.json</code></td><td>GitHub Pages (auto-update, Stable channel)</td></tr>
+<tr><td><code>https://suzumemcp.dttjp.com/update/prerelease.json</code></td><td>GitHub Pages (auto-update, PreRelease channel)</td></tr>
+</tbody>
+</table>
+</div>
+<pre><code>{
+  "channel": "stable",
+  "version": "1.0.0",
+  "published_at": "2026-12-27T00:00:00Z",
+  "release_notes_url": "https://github.com/SuzumeMCP/suzumemcp/releases/tag/v1.0.0",
+  "assets": {
+    "linux-amd64": { "url": "https://github.com/SuzumeMCP/suzumemcp/releases/download/v1.0.0/suzumemcp-linux-amd64", "sha256": "&lt;SHA256_HASH&gt;" },
+    "linux-arm64": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" },
+    "windows-amd64": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" },
+    "android": { "url": "...", "sha256": "&lt;SHA256_HASH&gt;" }
+  }
+}</code></pre>
+<p class="muted">PreRelease clients check both <code>prerelease.json</code> and <code>stable.json</code> and pick the newer one by SemVer comparison (so clients can move from <code>rc</code> to the final release automatically). CI generates these files when a Stable / PreRelease is published.</p>
+</div>
+</section>
+<section>
+<h2>APT (Debian / Ubuntu)</h2>
+<div class="panel">
+<p style="margin-top:0">The repository URL is <code>https://suzumemcp.dttjp.com/apt/</code>, with suites <code>stable</code> and <code>prerelease</code>. The <code>.deb</code> files live in <code>SuzumeMCP/suzumemcp</code> Releases and <code>/apt/pool/*</code> redirects to them via a Cloudflare Redirect Rule (302). <code>Release</code> / <code>InRelease</code> are GPG-signed.</p>
+<pre><code>sudo install -d /usr/share/keyrings
+curl -fsSL https://suzumemcp.dttjp.com/apt/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/suzumemcp.gpg
+
+# Stable
+echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt stable main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
+
+# For PreRelease
+# echo "deb [signed-by=/usr/share/keyrings/suzumemcp.gpg] https://suzumemcp.dttjp.com/apt prerelease main" | sudo tee /etc/apt/sources.list.d/suzumemcp.list
+
+sudo apt update</code></pre>
+<p class="muted">The public key <code>/apt/gpg.key</code> is placed at the first release (not available before then).</p>
+<div class="source-links"><a class="chip" href="https://github.com/SuzumeMCP/apt">SuzumeMCP/apt</a></div>
+</div>
+</section>
+<section>
+<h2>DNF / RPM (Fedora / RHEL)</h2>
+<div class="panel">
+<p style="margin-top:0">The repository URL is <code>https://suzumemcp.dttjp.com/rpm/</code> (<code>stable/</code>, <code>prerelease/</code>). <code>.rpm</code> files live in Releases and metadata generated with <code>createrepo_c --location-prefix</code> links directly to Releases. GPG signing of each <code>.rpm</code> (<code>rpm --addsign</code>) and of <code>repodata/repomd.xml</code> (<code>repomd.xml.asc</code>) is required.</p>
+<pre><code># /etc/yum.repos.d/suzumemcp.repo
+[suzumemcp-stable]
+name=SuzumeMCP (Stable)
+baseurl=https://suzumemcp.dttjp.com/rpm/stable/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key
+
+[suzumemcp-prerelease]
+name=SuzumeMCP (PreRelease)
+baseurl=https://suzumemcp.dttjp.com/rpm/prerelease/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://suzumemcp.dttjp.com/rpm/gpg.key</code></pre>
+<p class="muted">The public key <code>/rpm/gpg.key</code> is placed at the first release (not available before then).</p>
+<div class="source-links"><a class="chip" href="https://github.com/SuzumeMCP/rpm">SuzumeMCP/rpm</a></div>
+</div>
+</section>
+<section>
+<h2>Self-hosted Only</h2>
+<div class="panel pink">
+<p style="margin-top:0"><strong>SuzumeMCP is self-hosted software.</strong> There is no official cloud, hosted or managed SaaS edition. Self-hosting, modifying and embedding it under Apache License 2.0 is welcome, but do not present it as an official service or imply official endorsement or affiliation (see <a href="https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md">TRADEMARK.md</a>).</p>
+<div class="source-links">
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp/releases">Releases</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp">SuzumeMCP/suzumemcp</a>
+<a class="chip" href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">architecture.md</a>
+<a class="chip" href="../../update/stable.json">update/stable.json</a>
+<a class="chip" href="../../update/prerelease.json">update/prerelease.json</a>
+<a class="chip" href="https://github.com/SuzumeMCP/apt">SuzumeMCP/apt</a>
+<a class="chip" href="https://github.com/SuzumeMCP/rpm">SuzumeMCP/rpm</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="pill">
+<a href="../">Home</a><a href="../server/">Server</a><a href="../nodes/">Nodes</a><a href="../consoles/">Consoles</a><a href="../protocol/">Protocol</a><a href="./">Install</a><a href="../errors/">Errors</a><a href="https://github.com/SuzumeMCP/suzumemcp/blob/main/docs/architecture.md">Documentation</a><a href="https://github.com/SuzumeMCP/.github/blob/main/SECURITY.md">Security</a>
+<div class="copyright">© 2026 SuzumeMCP Contributors · Apache License 2.0 · Self-hosted only — no official SaaS</div>
+</footer>
+</div>
+<script src="../../assets/suzume-bg.js"></script>
+</body>
+</html>

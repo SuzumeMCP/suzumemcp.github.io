@@ -21,6 +21,34 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # Regenerate assets/errors-data.json from the authoritative catalog in SuzumeMCP/server
+      # before uploading the Pages artifact.
+      #  - The script checks the source and only writes when it is valid AND not older than
+      #    the committed data (downgrade / renumbering guard). While SuzumeMCP/server/docs still
+      #    carries the previous 145-code numbering, this step therefore keeps the committed
+      #    146-code assets/errors-data.json untouched (prints "SKIPPED: downgrade guard ...").
+      #  - If the fetch or parse fails, the committed assets/errors-data.json is used as-is and
+      #    the deployment still succeeds. See also .github/workflows/sync-errors.yml.
+      - name: Sync error catalog data (best effort)
+        run: |
+          python3 scripts/build_errors_json.py \
+            --source https://raw.githubusercontent.com/SuzumeMCP/server/main/docs/suzumemcp-errors-draft.md \
+            --format auto \
+            --out assets/errors-data.json \
+            || echo "::warning::error catalog sync failed — keeping committed assets/errors-data.json"
+
+      - name: Validate error catalog data
+        run: |
+          python3 scripts/build_errors_json.py \
+            --source assets/errors-data.json \
+            --format json \
+            --check-only
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

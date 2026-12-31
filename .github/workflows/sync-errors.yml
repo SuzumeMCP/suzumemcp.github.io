@@ -1,0 +1,73 @@
+name: Sync error catalog data
+
+# Keeps assets/errors-data.json in step with the authoritative catalog in SuzumeMCP/server.
+#  - Runs daily, or manually from the Actions tab ("Run workflow") once
+#    SuzumeMCP/server/docs/suzumemcp-errors-draft.md has been updated to the 146-code
+#    numbering (Plan A hundreds-digit rule).
+#  - The generator's downgrade guard refuses to overwrite a newer committed catalog with an
+#    older/smaller source (e.g. the previous 145-code numbering currently in server/docs),
+#    so scheduled runs are safe before that sync lands.
+#  - To apply an intentional rename that removes old codes, run workflow_dispatch with
+#    force=true (passes --force to scripts/build_errors_json.py).
+#  - A commit pushed to main triggers the Deploy to GitHub Pages workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Bypass the downgrade / renumbering guard (use only after intentional code renames)'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '23 18 * * *' # 03:23 JST every day
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-errors
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Regenerate assets/errors-data.json from SuzumeMCP/server docs
+        run: |
+          EXTRA=""
+          if [ "${{ inputs.force }}" = "true" ]; then EXTRA="--force"; fi
+          python3 scripts/build_errors_json.py \
+            --source https://raw.githubusercontent.com/SuzumeMCP/server/main/docs/suzumemcp-errors-draft.md \
+            --format auto \
+            --out assets/errors-data.json \
+            $EXTRA
+
+      - name: Validate generated catalog
+        run: |
+          python3 scripts/build_errors_json.py \
+            --source assets/errors-data.json \
+            --format json \
+            --check-only
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- assets/errors-data.json; then
+            echo "No changes to assets/errors-data.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/errors-data.json
+          git commit -m "chore(errors): sync assets/errors-data.json from server/docs"
+          git push origin HEAD:main
