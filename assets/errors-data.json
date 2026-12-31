@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "generated_by": "scripts/build_errors_json.py",
- "source": "notes/suzumemcp-errors-draft.md",
+ "source": "https://raw.githubusercontent.com/SuzumeMCP/server/main/docs/suzumemcp-errors-draft.md",
  "total": 146,
  "namespaces": [
   {
@@ -1456,7 +1456,7 @@
    "layer_primary": "protocol",
    "http": 400,
    "retryable": false,
-   "cause": "scope 不正（JSON 時 400 / redirect 時 302。DCR / CIMD による console audience 要求もここで拒否）",
+   "cause": "scope 不正（JSON 時 400 / redirect 時 302）。DCR 登録（/register）で console の resource / scope を要求した場合（400、JSON 応答）、および /authorize で DCR / CIMD が resource=console を要求した場合（400、JSON 応答）もここで拒否（CIMD 文書取得・検証時の console 系 scope は 400 SV_OAU109）。/authorize の resource=console を JSON 直応答（400 SV_OAU106）とするのは、RFC 6749 §4.1.2.1 が検証済み redirect_uri へのエラーリダイレクトを原則とするのに対し、本仕様では認可コード発行前の禁止リソース要求（境界違反）として扱い redirect_uri へのエラー送出を避ける意図的な設計である",
    "solution": "リクエストの形式・パラメータを正本の仕様に合わせて修正してください。 retryable=false のため、原因を解消してから実行してください。",
    "solution_en": "Fix the request format and parameters to match the authoritative specification. retryable=false — resolve the cause before retrying.",
    "category_meaning": "内蔵 OAuth・非 Console 認証"
@@ -1504,7 +1504,7 @@
    "layer_primary": "protocol",
    "http": 400,
    "retryable": false,
-   "cause": "DCR クライアントメタデータ不正（/register）",
+   "cause": "DCR クライアントメタデータ不正（/register）。CIMD 文書を取得・検証時（/authorize の client_id URL 解決時）に文書内へ console 系 scope がある場合も 400（JSON 応答、リダイレクト禁止）",
    "solution": "リクエストの形式・パラメータを正本の仕様に合わせて修正してください。 retryable=false のため、原因を解消してから実行してください。",
    "solution_en": "Fix the request format and parameters to match the authoritative specification. retryable=false — resolve the cause before retrying.",
    "category_meaning": "内蔵 OAuth・非 Console 認証"
@@ -1552,7 +1552,7 @@
    "layer_primary": "protocol",
    "http": 403,
    "retryable": false,
-   "cause": "DCR ポリシー拒否（dcr_mode が disabled、または approval_required で未承認のクライアントによる /authorize・/token。IAT 無効は 401 SV_OAU201 / SV_OAU202 に分離）",
+   "cause": "DCR ポリシー拒否（dcr_mode が disabled、または approval_required で未承認のクライアントによる /authorize。IAT 無効は 401 SV_OAU201 / SV_OAU202 に分離）",
    "solution": "アクセス権限と対象リソースの条件を確認してください。 retryable=false のため、原因を解消してから実行してください。",
    "solution_en": "Check the access permissions and the conditions of the target resource. retryable=false — resolve the cause before retrying.",
    "category_meaning": "内蔵 OAuth・非 Console 認証"
