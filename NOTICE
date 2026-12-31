@@ -11,57 +11,18 @@ full license text.
 Trademark and Hosted Service Notice (Apache License 2.0, Section 6)
 --------------------------------------------------------------------------------
 
-The Apache License, Version 2.0 (Section 6) does not grant permission to use
-the trade names, trademarks, service marks, or product names of the Licensor,
-except as required for reasonable and customary use in describing the origin
-of the Work and reproducing the content of this NOTICE file.
+SuzumeMCP is self-hosted only — there is NO official cloud, hosted, or managed
+SaaS edition of SuzumeMCP.
 
-There is NO official cloud, hosted, or managed SaaS edition of SuzumeMCP.
-SuzumeMCP is self-hosted only.
-
-Without prior written permission from SuzumeMCP Contributors, you may NOT:
-
-  1. use the project name "SuzumeMCP", the SuzumeMCP wordmark, or the SuzumeMCP
-     logos (including the sparrow icon and the banner) in the name, domain,
-     or subdomain of any hosted or managed service, product, or commercial
-     offering;
-  2. use them in any way that states or implies official endorsement,
-     sponsorship, partnership, or affiliation with the SuzumeMCP project;
-  3. use them to present a modified version or fork as the official SuzumeMCP.
-
-Reasonable and customary use is permitted to describe the origin of the Work
-(for example, "powered by SuzumeMCP" or "based on SuzumeMCP") and to reproduce
-the contents of this NOTICE file. Running SuzumeMCP yourself, modifying it,
-embedding it in your own products or services, and offering it to your own
-customers or employees are all welcome under the terms of the Apache License,
-Version 2.0, provided you do not present your service as an official SuzumeMCP
-offering.
-
-To ask about permission to use the name, wordmark, or logos, please open an
-issue at https://github.com/SuzumeMCP/.github/issues.
+The trademark policy for the "SuzumeMCP" name, wordmark, and logos is defined in
+TRADEMARK.md of the SuzumeMCP/.github repository:
+https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md
 
 --------------------------------------------------------------------------------
 商標・ホスティングサービスに関する注意（日本語）
 --------------------------------------------------------------------------------
 
 SuzumeMCP には公式のクラウド版・ホスト版・SaaS 版は存在せず、セルフホスト
-専用です。
-
-Apache License 2.0 第6条に基づき、事前の書面による許可なく、次のことは
-できません。
-
-  1. プロジェクト名「SuzumeMCP」、ワードマーク、ロゴ（スズメのアイコンや
-     バナーを含む）を、ホスティングサービス・マネージドサービス・製品・
-     商用サービスの名称、ドメイン、サブドメインに使用すること
-  2. 上記を、SuzumeMCP プロジェクトの公式な推奨・後援・提携・関連が
-     あると誤認させる形で使用すること
-  3. 上記を、改変版やフォークを公式の SuzumeMCP であるかのように表示して
-     使用すること
-
-出典を示す通常の記載（例:「SuzumeMCP を利用」「SuzumeMCP ベース」）と、この
-NOTICE ファイルの内容の再掲は認められます。自前での運用、改修、自社製品・
-サービスへの組み込み、自社の顧客や従業員への提供は、公式の SuzumeMCP 製品で
-あると表示しない限り、Apache License 2.0 の条件の下で歓迎します。
-
-名称・ワードマーク・ロゴの利用許諾について相談したい場合は、
-https://github.com/SuzumeMCP/.github/issues で Issue を作成してください。
+専用です。「SuzumeMCP」の名称・ワードマーク・ロゴの商標方針は SuzumeMCP/.github
+リポジトリの TRADEMARK.md に定めています:
+https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md
